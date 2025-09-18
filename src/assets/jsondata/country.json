@@ -1,0 +1,636 @@
+[
+  {
+    "countryCode": "IN",
+    "countryName": "India"
+  },
+    {
+      "countryCode": "AF",
+      "countryName": "Afghanistan"
+    },
+    {
+      "countryCode": "AL",
+      "countryName": "Albania"
+    },
+    {
+      "countryCode": "DZ",
+      "countryName": "Algeria"
+    },
+    {
+      "countryCode": "AS",
+      "countryName": "American Samoa"
+    },
+    {
+      "countryCode": "AD",
+      "countryName": "Andorra"
+    },
+    {
+      "countryCode": "AO",
+      "countryName": "Angola"
+    },
+    {
+      "countryCode": "AI",
+      "countryName": "Anguilla"
+    },
+    {
+      "countryCode": "AQ",
+      "countryName": "Antarctica"
+    },
+    {
+      "countryCode": "AG",
+      "countryName": "Antigua and Barbuda"
+    },
+    {
+      "countryCode": "AR",
+      "countryName": "Argentina"
+    },
+    {
+      "countryCode": "AM",
+      "countryName": "Armenia"
+    },
+    {
+      "countryCode": "AW",
+      "countryName": "Aruba"
+    },
+    {
+      "countryCode": "AU",
+      "countryName": "Australia"
+    },
+    {
+      "countryCode": "AT",
+      "countryName": "Austria"
+    },
+    {
+      "countryCode": "AZ",
+      "countryName": "Azerbaijan"
+    },
+    {
+      "countryCode": "BS",
+      "countryName": "Bahamas"
+    },
+    {
+      "countryCode": "BH",
+      "countryName": "Bahrain"
+    },
+    {
+      "countryCode": "BD",
+      "countryName": "Bangladesh"
+    },
+    {
+      "countryCode": "BB",
+      "countryName": "Barbados"
+    },
+    {
+      "countryCode": "BY",
+      "countryName": "Belarus"
+    },
+    {
+      "countryCode": "BE",
+      "countryName": "Belgium"
+    },
+    {
+      "countryCode": "BZ",
+      "countryName": "Belize"
+    },
+    {
+      "countryCode": "BJ",
+      "countryName": "Benin"
+    },
+    {
+      "countryCode": "BM",
+      "countryName": "Bermuda"
+    },
+    {
+      "countryCode": "BT",
+      "countryName": "Bhutan"
+    },
+    {
+      "countryCode": "BO",
+      "countryName": "Bolivia"
+    },
+    {
+      "countryCode": "BQ",
+      "countryName": "Bonaire, Sint Eustatius and Saba"
+    },
+    {
+      "countryCode": "BA",
+      "countryName": "Bosnia and Herzegovina"
+    },
+    {
+      "countryCode": "BW",
+      "countryName": "Botswana"
+    },
+    {
+      "countryCode": "BV",
+      "countryName": "Bouvet Island"
+    },
+    {
+      "countryCode": "BR",
+      "countryName": "Brazil"
+    },
+    {
+      "countryCode": "BN",
+      "countryName": "Brunei Darussalam"
+    },
+    {
+      "countryCode": "BG",
+      "countryName": "Bulgaria"
+    },
+    {
+      "countryCode": "BF",
+      "countryName": "Burkina Faso"
+    },
+    {
+      "countryCode": "BI",
+      "countryName": "Burundi"
+    },
+    {
+      "countryCode": "CV",
+      "countryName": "Cabo Verde"
+    },
+    {
+      "countryCode": "KH",
+      "countryName": "Cambodia"
+    },
+    {
+      "countryCode": "CM",
+      "countryName": "Cameroon"
+    },
+    {
+      "countryCode": "CA",
+      "countryName": "Canada"
+    },
+    {
+      "countryCode": "KY",
+      "countryName": "Cayman Islands"
+    },
+    {
+      "countryCode": "CF",
+      "countryName": "Central African Republic"
+    },
+    {
+      "countryCode": "TD",
+      "countryName": "Chad"
+    },
+    {
+      "countryCode": "CL",
+      "countryName": "Chile"
+    },
+    {
+      "countryCode": "CN",
+      "countryName": "China"
+    },
+    {
+      "countryCode": "CX",
+      "countryName": "Christmas Island"
+    },
+    {
+      "countryCode": "CC",
+      "countryName": "Cocos (Keeling) Islands"
+    },
+    {
+      "countryCode": "CO",
+      "countryName": "Colombia"
+    },
+    {
+      "countryCode": "KM",
+      "countryName": "Comoros"
+    },
+    {
+      "countryCode": "CD",
+      "countryName": "Congo (the Democratic Republic of the)"
+    },
+    {
+      "countryCode": "CG",
+      "countryName": "Congo"
+    },
+    {
+      "countryCode": "CK",
+      "countryName": "Cook Islands"
+    },
+    {
+      "countryCode": "CR",
+      "countryName": "Costa Rica"
+    },
+    {
+      "countryCode": "HR",
+      "countryName": "Croatia"
+    },
+    {
+      "countryCode": "CU",
+      "countryName": "Cuba"
+    },
+    {
+      "countryCode": "CW",
+      "countryName": "Curaçao"
+    },
+    {
+      "countryCode": "CY",
+      "countryName": "Cyprus"
+    },
+    {
+      "countryCode": "CZ",
+      "countryName": "Czechia"
+    },
+    {
+      "countryCode": "DK",
+      "countryName": "Denmark"
+    },
+    {
+      "countryCode": "DJ",
+      "countryName": "Djibouti"
+    },
+    {
+      "countryCode": "DM",
+      "countryName": "Dominica"
+    },
+    {
+      "countryCode": "DO",
+      "countryName": "Dominican Republic"
+    },
+    {
+      "countryCode": "EC",
+      "countryName": "Ecuador"
+    },
+    {
+      "countryCode": "EG",
+      "countryName": "Egypt"
+    },
+    {
+      "countryCode": "SV",
+      "countryName": "El Salvador"
+    },
+    {
+      "countryCode": "GQ",
+      "countryName": "Equatorial Guinea"
+    },
+    {
+      "countryCode": "ER",
+      "countryName": "Eritrea"
+    },
+    {
+      "countryCode": "EE",
+      "countryName": "Estonia"
+    },
+    {
+      "countryCode": "SZ",
+      "countryName": "Eswatini"
+    },
+    {
+      "countryCode": "ET",
+      "countryName": "Ethiopia"
+    },
+    {
+      "countryCode": "FK",
+      "countryName": "Falkland Islands (Malvinas)"
+    },
+    {
+      "countryCode": "FO",
+      "countryName": "Faroe Islands"
+    },
+    {
+      "countryCode": "FJ",
+      "countryName": "Fiji"
+    },
+    {
+      "countryCode": "FI",
+      "countryName": "Finland"
+    },
+    {
+      "countryCode": "FR",
+      "countryName": "France"
+    },
+    {
+      "countryCode": "GF",
+      "countryName": "French Guiana"
+    },
+    {
+      "countryCode": "PF",
+      "countryName": "French Polynesia"
+    },
+    {
+      "countryCode": "TF",
+      "countryName": "French Southern Territories"
+    },
+    {
+      "countryCode": "GA",
+      "countryName": "Gabon"
+    },
+    {
+      "countryCode": "GM",
+      "countryName": "Gambia"
+    },
+    {
+      "countryCode": "GE",
+      "countryName": "Georgia"
+    },
+    {
+      "countryCode": "DE",
+      "countryName": "Germany"
+    },
+    {
+      "countryCode": "GH",
+      "countryName": "Ghana"
+    },
+    {
+      "countryCode": "GI",
+      "countryName": "Gibraltar"
+    },
+    {
+      "countryCode": "GR",
+      "countryName": "Greece"
+    },
+    {
+      "countryCode": "GL",
+      "countryName": "Greenland"
+    },
+    {
+      "countryCode": "GD",
+      "countryName": "Grenada"
+    },
+    {
+      "countryCode": "GP",
+      "countryName": "Guadeloupe"
+    },
+    {
+      "countryCode": "GU",
+      "countryName": "Guam"
+    },
+    {
+      "countryCode": "GT",
+      "countryName": "Guatemala"
+    },
+    {
+      "countryCode": "GG",
+      "countryName": "Guernsey"
+    },
+    {
+      "countryCode": "GN",
+      "countryName": "Guinea"
+    },
+    {
+      "countryCode": "GW",
+      "countryName": "Guinea-Bissau"
+    },
+    {
+      "countryCode": "GY",
+      "countryName": "Guyana"
+    },
+    {
+      "countryCode": "HT",
+      "countryName": "Haiti"
+    },
+    {
+      "countryCode": "HM",
+      "countryName": "Heard Island and McDonald Islands"
+    },
+    {
+      "countryCode": "VA",
+      "countryName": "Holy See"
+    },
+    {
+      "countryCode": "HN",
+      "countryName": "Honduras"
+    },
+    {
+      "countryCode": "HK",
+      "countryName": "Hong Kong"
+    },
+    {
+      "countryCode": "HU",
+      "countryName": "Hungary"
+    },
+    {
+      "countryCode": "IS",
+      "countryName": "Iceland"
+    },
+    
+    {
+      "countryCode": "ID",
+      "countryName": "Indonesia"
+    },
+    {
+      "countryCode": "IR",
+      "countryName": "Iran (Islamic Republic of)"
+    },
+    {
+      "countryCode": "IQ",
+      "countryName": "Iraq"
+    },
+    {
+      "countryCode": "IE",
+      "countryName": "Ireland"
+    },
+    {
+      "countryCode": "IM",
+      "countryName": "Isle of Man"
+    },
+    {
+      "countryCode": "IL",
+      "countryName": "Israel"
+    },
+    {
+      "countryCode": "IT",
+      "countryName": "Italy"
+    },
+    {
+      "countryCode": "JM",
+      "countryName": "Jamaica"
+    },
+    {
+      "countryCode": "JP",
+      "countryName": "Japan"
+    },
+    {
+      "countryCode": "JE",
+      "countryName": "Jersey"
+    },
+    {
+      "countryCode": "JO",
+      "countryName": "Jordan"
+    },
+    {
+      "countryCode": "KZ",
+      "countryName": "Kazakhstan"
+    },
+    {
+      "countryCode": "KE",
+      "countryName": "Kenya"
+    },
+    {
+      "countryCode": "KI",
+      "countryName": "Kiribati"
+    },
+    {
+      "countryCode": "KP",
+      "countryName": "Korea (the Democratic People's Republic of)"
+    },
+    {
+      "countryCode": "KR",
+      "countryName": "Korea (the Republic of)"
+    },
+    {
+      "countryCode": "KW",
+      "countryName": "Kuwait"
+    },
+    {
+      "countryCode": "KG",
+      "countryName": "Kyrgyzstan"
+    },
+    {
+      "countryCode": "LA",
+      "countryName": "Lao People's Democratic Republic"
+    },
+    {
+      "countryCode": "LV",
+      "countryName": "Latvia"
+    },
+    {
+      "countryCode": "LB",
+      "countryName": "Lebanon"
+    },
+    {
+      "countryCode": "LS",
+      "countryName": "Lesotho"
+    },
+    {
+      "countryCode": "LR",
+      "countryName": "Liberia"
+    },
+    {
+      "countryCode": "LY",
+      "countryName": "Libya"
+    },
+    {
+      "countryCode": "LI",
+      "countryName": "Liechtenstein"
+    },
+    {
+      "countryCode": "LT",
+      "countryName": "Lithuania"
+    },
+    {
+      "countryCode": "LU",
+      "countryName": "Luxembourg"
+    },
+    {
+      "countryCode": "MO",
+      "countryName": "Macao"
+    },
+    {
+      "countryCode": "MG",
+      "countryName": "Madagascar"
+    },
+    {
+      "countryCode": "MW",
+      "countryName": "Malawi"
+    },
+    {
+      "countryCode": "MY",
+      "countryName": "Malaysia"
+    },
+    {
+      "countryCode": "MV",
+      "countryName": "Maldives"
+    },
+    {
+      "countryCode": "ML",
+      "countryName": "Mali"
+    },
+    {
+      "countryCode": "MT",
+      "countryName": "Malta"
+    },
+    {
+      "countryCode": "MH",
+      "countryName": "Marshall Islands"
+    },
+    {
+      "countryCode": "MQ",
+      "countryName": "Martinique"
+    },
+    {
+      "countryCode": "MR",
+      "countryName": "Mauritania"
+    },
+    {
+      "countryCode": "MU",
+      "countryName": "Mauritius"
+    },
+    {
+      "countryCode": "YT",
+      "countryName": "Mayotte"
+    },
+    {
+      "countryCode": "MX",
+      "countryName": "Mexico"
+    },
+    {
+      "countryCode": "FM",
+      "countryName": "Micronesia (Federated States of)"
+    },
+    {
+      "countryCode": "MD",
+      "countryName": "Moldova (the Republic of)"
+    },
+    {
+      "countryCode": "MC",
+      "countryName": "Monaco"
+    },
+    {
+      "countryCode": "MN",
+      "countryName": "Mongolia"
+    },
+    {
+      "countryCode": "ME",
+      "countryName": "Montenegro"
+    },
+    {
+      "countryCode": "MS",
+      "countryName": "Montserrat"
+    },
+    {
+      "countryCode": "MA",
+      "countryName": "Morocco"
+    },
+    {
+      "countryCode": "MZ",
+      "countryName": "Mozambique"
+    },
+    {
+      "countryCode": "MM",
+      "countryName": "Myanmar"
+    },
+    {
+      "countryCode": "NA",
+      "countryName": "Namibia"
+    },
+    {
+      "countryCode": "NR",
+      "countryName": "Nauru"
+    },
+    {
+      "countryCode": "NP",
+      "countryName": "Nepal"
+    },
+    {
+      "countryCode": "NL",
+      "countryName": "Netherlands"
+    },
+    {
+      "countryCode": "NC",
+      "countryName": "New Caledonia"
+    },
+    {
+      "countryCode": "NZ",
+      "countryName": "New Zealand"
+    },
+    {
+      "countryCode": "NI",
+      "countryName": "Nicaragua"
+    },
+    {
+      "countryCode": "NE",
+      "countryName": "Niger"
+    }
+]
+  

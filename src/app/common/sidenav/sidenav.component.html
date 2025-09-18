@@ -1,0 +1,195 @@
+<div style="padding-top: 58px;">
+    <cdk-accordion class="example-accordion">
+        <cdk-accordion-item #accordionItem1="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepdashboard ? 'acivecolor' : 'example-accordion-item-header'" (click)="dashboard()">
+
+                <img src="assets/images/dashboard.png" style="width:20px;margin-right: 10px" /> Dashboard
+
+            </div>
+
+        </cdk-accordion-item>
+        <cdk-accordion-item *ngIf="adminStatus === 'superAdmin'" #accordionItem3="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepearnings ? 'acivecolor' : 'example-accordion-item-header'" (click)="earnings()">
+                <img src="assets/images/earnings.png" style="width:20px;margin-right: 10px" />Earnings
+
+            </div>
+            
+        </cdk-accordion-item>
+        <cdk-accordion-item #accordionItem3="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepprofiles ? 'acivecolor' : 'example-accordion-item-header'" (click)="profiles()">
+                <img src="assets/images/profile.png" style="width:20px;margin-right: 10px" />Profiles
+
+            </div>
+
+        </cdk-accordion-item>
+
+        <cdk-accordion-item #accordionItem3="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepreports ? 'acivecolor' : 'example-accordion-item-header'" (click)="reports()">
+                <img src="assets/images/payout-rep.png" style="width:20px;margin-right: 10px" />Reports
+
+            </div>
+
+        </cdk-accordion-item>
+
+        <cdk-accordion-item #accordionItem3="cdkAccordionItem" class="example-accordion-item" role="button"
+        tabindex="0">
+        <div [ngClass]="stepreportspayout ? 'acivecolor' : 'example-accordion-item-header'" (click)="reportsPayout()">
+            <img src="assets/images/cash-register.png" style="width:20px;margin-right: 10px" />Weekly Payouts
+
+        </div>
+
+    </cdk-accordion-item>
+
+        <cdk-accordion-item #accordionItem4="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepapproval ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem4.toggle(); approval()">
+                <img src="assets/images/approval.png" style="width:20px;margin-right: 10px" />Approval's
+
+            </div>
+
+        </cdk-accordion-item>
+
+        <cdk-accordion-item #accordionItem5="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepmembership ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem5.toggle(); membership()">
+                <img src="assets/images/membership.png" style="width:20px;margin-right: 10px" />Membership Plan
+
+            </div>
+
+        </cdk-accordion-item>
+        <!-- <cdk-accordion-item *ngIf="adminStatus === 'superAdmin'" #accordionItem3="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="steppayment ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem3.toggle(); payment()">
+                <img src="assets/images/payment.png" style="width:20px;margin-right: 10px" />Payment Gateway
+
+            </div>
+
+        </cdk-accordion-item> -->
+        <cdk-accordion-item #accordionItem2="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepSettings ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem2.toggle(); settings()">
+                <img src="assets/images/settings.png" style="width:20px;margin-right: 10px" />Site Settings
+
+            </div>
+            <!-- <div [style.display]="accordionItem2.expanded ? '' : 'none'" class="example-accordion-item-body"
+            role="region">
+            <hr>
+
+            <div (click)="settings()" class="settings-list">
+                Basic Site Settings
+            </div>
+            <hr>
+            <div (click)="logo()" class="settings-list">
+                Logo & Favicon
+            </div>
+            <hr>
+            <div (click)="changepass()" class="settings-list">
+                Change Password
+            </div>
+            <hr>
+            <div (click)="images()" class="settings-list">
+                Site Default Image
+            </div>
+            <hr>
+            <div (click)="emailsettings()" class="settings-list">
+                Email Settings
+            </div>
+            <hr>
+
+            <div (click)="socialmedia()" class="settings-list">
+                Social Media Settings
+            </div>
+        </div> -->
+        </cdk-accordion-item>
+
+
+
+
+        <cdk-accordion-item #accordionItem6="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepfeedback ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem6.toggle(); feedback()">
+                <img src="assets/images/feedback.png" style="width:20px;margin-right: 10px" />Feedback
+
+            </div>
+
+        </cdk-accordion-item>
+
+        <cdk-accordion-item #accordionItem7="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepabout ? 'acivecolor' : 'example-accordion-item-header'" (click)="about()">
+
+                <img src="assets/images/about.png" style="width:20px;margin-right: 10px" />About
+
+            </div>
+
+        </cdk-accordion-item>
+
+        <!-- <cdk-accordion-item #accordionItem8="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepsupport ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem8.toggle(); admin()">
+                <img src="assets/images/admin-c.png" style="width:20px;margin-right: 10px" />Admin Support
+
+            </div>
+
+        </cdk-accordion-item> -->
+
+        <!-- <cdk-accordion-item #accordionItem9="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepbackup ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem9.toggle(); dbbackup()">
+                <img src="assets/images/db.png" style="width:20px;margin-right: 10px" />Database Backup <img style="width:20px; margin-left: 10px" *ngIf="isLoading" src="assets/images/rollerblu.gif" />
+
+            </div>
+
+        </cdk-accordion-item> -->
+
+        <cdk-accordion-item #accordionItem10="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepStories ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem10.toggle(); stories()">
+                <img src="assets/images/story.png" style="width:20px;margin-right: 10px" />Success Stories
+            </div>
+
+        </cdk-accordion-item>
+
+        <cdk-accordion-item #accordionItem11="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepCoupens ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem11.toggle(); coupens()">
+                <img src="assets/images/coupons.png" style="width:20px;margin-right: 10px" />Coupon & Offers
+
+            </div>
+
+        </cdk-accordion-item>
+
+        <cdk-accordion-item #accordionItem8="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepreportsblock ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem8.toggle(); reportBlock()">
+                <img src="assets/images/prohibition.png" style="width:20px;margin-right: 10px" />Report Or Block
+
+            </div>
+
+        </cdk-accordion-item>
+
+        <cdk-accordion-item #accordionItem8="cdkAccordionItem" class="example-accordion-item" role="button"
+            tabindex="0">
+            <div [ngClass]="stepdeleteProfiles ? 'acivecolor' : 'example-accordion-item-header'"
+                (click)="accordionItem8.toggle(); deleteprofile()">
+                <img src="assets/images/delete-prof.png" style="width:20px;margin-right: 10px" />Delete Profiles
+
+            </div>
+
+        </cdk-accordion-item>
+    </cdk-accordion>
+</div>

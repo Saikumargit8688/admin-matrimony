@@ -1,0 +1,66 @@
+<app-header></app-header>
+
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+    <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+      <div class="text-white stickycss">
+        <app-sidenav></app-sidenav>
+      </div>
+    </div>
+    <div class="col py-3" style="background-color: #f4f4f4">
+      <div style="background-color: #fff;" style="padding-top: 50px;">
+
+        <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
+          <mat-tab label="Admin support">
+            <div class="settins-mar">
+
+              <div *ngIf="adminStatus != 'user'" align="right" (click)="addnewTicket()"><button class="btnTyp10 fs12" >Add
+                  New</button></div>
+
+              <div align="center" class="fs12">
+                <table class="datatable">
+                  <tr>
+                    <th>Select</th>
+                    <th>Add Reply</th>
+                    <th>View Reply</th>
+                    <th>View Ticket</th>
+                    <th>Status</th>
+                    <th>Ticket Number</th>
+                    <th>Created On</th>
+                    <th>Subject</th>
+                    <th>Priority</th>
+
+                  </tr>
+                  <tr *ngFor="let item of supportList">
+                    <td><mat-checkbox></mat-checkbox></td>
+
+                    <td><button class="btnTyp4">Add Reply</button></td>
+                    <td><button class="btnTyp5">View Reply</button></td>
+                    <td><button class="btnTyp6">View Ticket</button></td>
+
+                    <td>{{item.status}}</td>
+                    <td>{{item.tktnumber}}</td>
+                    <td>{{item.createdDate}}</td>
+                    <td>{{item.subject}}</td>
+                    <td>{{item.priority}}</td>
+
+
+                  </tr>
+                </table>
+                <div class="no-records" *ngIf="supportList.length === 0">No Data Found</div>
+              </div>
+            </div>
+
+          </mat-tab>
+
+        </mat-tab-group>
+
+      </div>
+      <div class="footer">
+        <p class="cp-text">
+          © Copyright 2024 India Weddings. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

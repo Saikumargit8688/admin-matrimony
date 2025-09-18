@@ -1,0 +1,99 @@
+<h2 mat-dialog-title>Support</h2>
+<!-- <hr> -->
+<mat-dialog-content class="mat-typography">
+
+    <div *ngIf="data.name === 'addsupport'">
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%; color: #000">
+                Subject* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="    width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="supportForm.subject">
+                </mat-form-field>
+            </div>
+        </div>
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%; color: #000">
+                Priority* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="    width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="supportForm.priority">
+                </mat-form-field>
+            </div>
+        </div>
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%; color: #000">
+                Description* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="    width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="supportForm.description">
+                </mat-form-field>
+            </div>
+        </div>
+
+
+        <div style="    display: flex;margin-bottom: 20px;
+                                                                    flex-direction: row;
+                                                                    align-items: center;
+                                                                    justify-content: flex-start;">
+            <div style="width:24%; color: #000">
+                Attachment 1* :
+            </div>
+            <div style="width:45%">
+                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInput id="fileInput"
+                    (change)="onFileChangelogo($event)">
+                <br>
+                <div>
+                    Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg | gif |
+                    bmp.
+                </div>
+            </div>
+            <div>
+                <img [src]="attachment1" style="width: 100px" />
+            </div>
+        </div>
+
+        <div style="    display: flex;margin-bottom: 20px;
+                                                                    flex-direction: row;
+                                                                    align-items: center;
+                                                                    justify-content: flex-start;">
+            <div style="width:24%; color: #000">
+                Attachment 2* :
+            </div>
+            <div style="width:45%">
+                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInput id="fileInput"
+                    (change)="onFileChangeQR($event)">
+                <br>
+                <div>
+                    Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg | gif |
+                    bmp.
+                </div>
+            </div>
+            <div>
+                <img [src]="attachment2" style="width: 100px" />
+            </div>
+        </div>
+
+
+    </div>
+</mat-dialog-content>
+<hr>
+<mat-dialog-actions align="end">
+    <button mat-button class="btnTyp2" mat-dialog-close>Close</button>
+    <button mat-button class="btnTyp1" (click)="save()">Save</button>
+</mat-dialog-actions>

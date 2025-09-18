@@ -1,0 +1,670 @@
+<app-header></app-header>
+
+<div class="container-fluid">
+    <div class="row flex-nowrap">
+        <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+            <div class="text-white stickycss">
+                <app-sidenav></app-sidenav>
+            </div>
+        </div>
+        <div class="col py-3" style="background-color: #f4f4f4">
+            <div>
+                <div class="dashboard pt-50">
+                    <div class="header-dashboard">
+                        <h4 class="mb-4">Settings</h4>
+                        <!-- <button class="generate-report">Generate Report</button> -->
+                    </div>
+
+                    <div style="background-color: #fff;">
+                        <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
+                            <mat-tab label="Basic details">
+                                <div class="settins-mar">
+
+                                    <div style="margin-bottom: 10px;font-size:22px; font-weight: 500;">Basic Details
+                                    </div>
+
+                                    <div class="fs12" style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Web Name* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text" [(ngModel)]="basicDetailsData.webname">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Web Friendly Name* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text"
+                                                    [(ngModel)]="basicDetailsData.webfriendlyname">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Website Title* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text" [(ngModel)]="basicDetailsData.webTitle">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Website Description* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <textarea matInput type="text"
+                                                    [(ngModel)]="basicDetailsData.webDes"></textarea>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Footer Text* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text" [(ngModel)]="basicDetailsData.footertext">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Success Story Text* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <textarea matInput type="text"
+                                                    [(ngModel)]="basicDetailsData.successStoryText"></textarea>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Contact Number* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input
+  matInput
+  type="text"
+  [(ngModel)]="basicDetailsData.contactNumber"
+/>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Website Keywords* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text" [(ngModel)]="basicDetailsData.wekeywords"
+                                                    id="webname">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Full Address* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <textarea matInput type="text"
+                                                    [(ngModel)]="basicDetailsData.fulladdress"></textarea>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Landing Page Text* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <textarea matInput type="text"
+                                                    [(ngModel)]="basicDetailsData.landingPagePopup"></textarea>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Maps Address* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <textarea matInput type="text"
+                                                    [(ngModel)]="basicDetailsData.mapaddress"></textarea>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div style="    display: flex;margin-bottom: 20px;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Default Currency* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text" [(ngModel)]="basicDetailsData.country">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+
+
+                                    <div *ngIf="adminStatus != 'user'" style="display: flex;
+                        flex-direction: row;
+                        justify-content: flex-end;">
+                                        <!-- <button class="btnTyp2">Cancel</button> -->
+                                        <button class="btnTyp1" (click)="postsettings()">Save</button>
+
+                                    </div>
+                                </div>
+                            </mat-tab>
+                            
+                            <mat-tab label="Email settings">
+                                <div class="settins-mar">
+                                    <h2 style="margin-bottom: 15px;font-size:22px; font-weight: 500;">Email Settings
+                                    </h2>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+                            flex-direction: row;
+                            align-items: baseline;
+                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            From Email* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="email" [(ngModel)]="basicDetailsData.fromEmail">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+                            flex-direction: row;
+                            align-items: baseline;
+                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            To Email* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="email" [(ngModel)]="basicDetailsData.toEmail">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="adminStatus != 'user'" style="display: flex;
+                        flex-direction: row;
+                        justify-content: flex-end;">
+                                        <!-- <button class="btnTyp2">Cancel</button> -->
+                                        <button class="btnTyp1" (click)="postsettings()">Save</button>
+
+                                    </div>
+                                </div>
+                            </mat-tab>
+
+                            <mat-tab label="Change password">
+                                <div class="settins-mar">
+                                    <h2 style="margin-bottom: 15px;font-size:22px; font-weight: 500;">Password Settings
+                                    </h2>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+                            flex-direction: row;
+                            align-items: baseline;
+                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Current Password* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text" [(ngModel)]="currentPassword">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+                            flex-direction: row;
+                            align-items: baseline;
+                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            New Password* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text"  [(ngModel)]="newPassword">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+                            flex-direction: row;
+                            align-items: baseline;
+                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Confirm Password* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text"  [(ngModel)]="confirmPassword">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="adminStatus != 'user'" style="display: flex;
+                        flex-direction: row;
+                        justify-content: flex-end;">
+                                        <!-- <button class="btnTyp2">Cancel</button> -->
+                                        <button class="btnTyp1" (click)="savePassword()">Save</button>
+
+                                    </div>
+                                </div>
+                            </mat-tab>
+                            <mat-tab label="Social links">
+                                <div class="settins-mar">
+                                    <h2 style="margin-bottom: 15px;font-size:22px; font-weight: 500;">Social media Links
+                                    </h2>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Facebook Link* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text" [(ngModel)]="basicDetailsData.fb">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Twitter Link* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100 resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text" [(ngModel)]="basicDetailsData.twitter">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Instagram Link* :
+                                        </div>
+                                        <div>
+                                            <mat-form-field class="w-100  resizeXS" appearance="outline"
+                                                style="    width: 450px !important;">
+
+                                                <input matInput type="text" [(ngModel)]="basicDetailsData.insta">
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="adminStatus != 'user'" style="display: flex;
+    flex-direction: row;
+    justify-content: flex-end;">
+                                        <!-- <button class="btnTyp2">Cancel</button> -->
+                                        <button class="btnTyp1" (click)="postsettings()">Save</button>
+
+                                    </div>
+                                </div>
+                            </mat-tab>
+                            <mat-tab label="Logo & Favicon">
+                                <div class="settins-mar">
+                                    <h2 style="margin-bottom: 30px;font-size:22px; font-weight: 500;">Logo & Favicon
+                                    </h2>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+                                            flex-direction: row;    align-items: center;
+                                            
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Upload logo* :
+                                        </div>
+                                        <div style="width:40%">
+                                            <div class="custom-file-input">
+                                                <label for="fileInputUL" class="custom-file-label">Choose File</label>
+                                                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInputUL
+                                                       id="fileInputUL" (change)="onFileChange($event, 'logo')">
+                                              </div>
+                                              <div class="mb-2" id="fileNameDisplay">{{selectedFileNameUL? selectedFileNameUL: 'No file chosen'}}</div>
+                                            <!-- <br><br> -->
+                                            <div class="fs-13">
+                                                Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg |
+                                                gif |
+                                                bmp.<br><br>
+
+                                                Note: Once an image is selected, it will be automatically uploaded upon saving.
+
+
+
+
+
+
+
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <img *ngFor="let item of imageUrls" [src]="item" style="width: 100px" alt="Logo"/>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <br>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+                                            flex-direction: row;    align-items: center;
+                                            
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Upload Favicon* :
+                                        </div>
+                                        <div style="width:40%">
+                                            <!-- <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInput
+                                                id="fileInput" (change)="onFileChangeFV($event)"> -->
+                                                <div class="custom-file-input">
+                                                    <label for="fileInputFV" class="custom-file-label">Choose File</label>
+                                                    <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInputFV
+                                                           id="fileInputFV" (change)="onFileChange($event, 'favicon')">
+                                                  </div>
+                                                  <div class="mb-2" id="fileNameDisplay">{{selectedFileNameFV? selectedFileNameFV: 'No file chosen'}}</div>
+                                                  <!-- <br><br> -->
+                                            <div class="fs-13">
+                                                Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg |
+                                                gif |
+                                                bmp.<br><br>
+
+                                                Note: Once an image is selected, it will be automatically uploaded upon saving.
+
+
+
+
+
+
+
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <img *ngFor="let item of imageUrlsFV" [src]="item" style="width: 100px"  alt="Favicon"/>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <br>
+                                    <div style="    display: flex;margin-bottom: 20px;
+                                            flex-direction: row;    align-items: center;
+                                            
+                                            justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Upload Footer Icon* :
+                                        </div>
+                                        <div style="width:40%">
+                                            <!-- <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInput
+                                                id="fileInput" (change)="onFileChangeFL($event)">
+                                            <br><br> -->
+                                            <div class="custom-file-input">
+                                                <label for="fileInputFL" class="custom-file-label">Choose File</label>
+                                                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInputFL
+                                                       id="fileInputFL" (change)="onFileChange($event, 'footericon')">
+                                              </div>
+                                              <div class="mb-2" id="fileNameDisplay">{{selectedFileNameFL? selectedFileNameFL: 'No file chosen'}}</div>
+                                            <div class="fs-13">
+                                                Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg |
+                                                gif |
+                                                bmp.<br><br>
+
+                                                Note: Once an image is selected, it will be automatically uploaded upon saving.
+
+
+
+
+
+
+
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <img *ngFor="let item of imageUrlsFL" [src]="item" style="width: 100px"  alt="Footer"/>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="adminStatus != 'user'" style="display: flex;
+                        flex-direction: row;
+                        justify-content: flex-end;">
+                                        <!-- <button class="btnTyp2">Cancel</button> -->
+                                        <!-- <button class="btnTyp1" (click)="postsettings()">Save</button> -->
+
+                                    </div>
+                                </div>
+                            </mat-tab>
+                            <mat-tab label="Image settings">
+                                <div class="settins-mar">
+                                    <h2 style="margin-bottom: 15px;font-size:22px; font-weight: 500;">Image Settings
+                                    </h2>
+
+                                    <div style="    display: flex;margin-bottom: 20px;
+                                                flex-direction: row;
+                                                align-items: center;
+                                                justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Male Placeholder* :
+                                        </div>
+                                        <div style="width:40%">
+                                            <div class="custom-file-input">
+                                                <label for="fileInputMP" class="custom-file-label">Choose File</label>
+                                                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInputMP
+                                                       id="fileInputMP" (change)="onFileChange($event, 'malePlaceholder')">
+                                              </div>
+                                              <div class="mb-2" id="fileNameDisplay">{{selectedFileNameMP? selectedFileNameMP: 'No file chosen'}}</div>
+                                            <!-- <br><br> -->
+                                            <div class="fs-13">
+                                                Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg |
+                                                gif |
+                                                bmp.<br><br>
+
+                                                Note: Once an image is selected, it will be automatically uploaded upon saving.
+
+
+
+
+
+
+
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <img *ngFor="let item of imageMP" [src]="item" style="width: 100px"  alt="Male Placeholder"/>
+                                        </div>
+                                    </div>
+                                    <hr><br>
+                                    <div style="    display: flex;margin-bottom: 20px;    align-items: center;
+                                                flex-direction: row;
+                                                
+                                                justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Female Placeholder* :
+                                        </div>
+                                        <div style="width:40%">
+                                            <div class="custom-file-input">
+                                                <label for="fileInputFP" class="custom-file-label">Choose File</label>
+                                                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInputFP
+                                                       id="fileInputFP" (change)="onFileChange($event, 'femalePlaceholder')">
+                                              </div>
+                                              <div class="mb-2" id="fileNameDisplay">{{selectedFileNameFP? selectedFileNameFP: 'No file chosen'}}</div>
+                                            <!-- <br><br> -->
+                                            <div class="fs-13">
+                                                Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg |
+                                                gif |
+                                                bmp.<br><br>
+
+                                                Note: Once an image is selected, it will be automatically uploaded upon saving.
+
+
+
+
+
+
+
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <img *ngFor="let item of imageUrlsFP" [src]="item" style="width: 100px"  alt="Female Placeholder"/>
+                                        </div>
+                                    </div>
+                                    <hr><br>
+                                    <div style="    display: flex;margin-bottom: 20px;    align-items: center;
+                                                flex-direction: row;
+                                                
+                                                justify-content: flex-start;">
+                                        <div style="width:20%; font-size: 13px">
+                                            Logo Page Banner* :
+                                        </div>
+                                        <div style="width:40%">
+                                            <div class="custom-file-input">
+                                                <label for="fileInputLB" class="custom-file-label">Choose File</label>
+                                                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInputLB
+                                                       id="fileInputLB" (change)="onFileChange($event, 'banner')">
+                                              </div>
+                                              <div class="mb-2" id="fileNameDisplay">{{selectedFileNameLB? selectedFileNameLB: 'No file chosen'}}</div>
+                                            <!-- <br><br> -->
+                                            <div class="fs-13">
+                                                Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg |
+                                                gif |
+                                                bmp.<br><br>
+
+                                                Note: Once an image is selected, it will be automatically uploaded upon saving.
+
+
+
+
+
+
+
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <img *ngFor="let item of imageUrlsLB" [src]="item" style="width: 100px"  alt="Main Page Banner"/>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="adminStatus != 'user'" style="display: flex;
+                            flex-direction: row;    align-items: center;
+                            justify-content: flex-end;">
+                                        <!-- <button class="btnTyp2">Cancel</button> -->
+                                        <!-- <button class="btnTyp1" (click)="postsettings()">Save</button> -->
+
+                                    </div>
+                                </div>
+                            </mat-tab>
+                           
+                        </mat-tab-group>
+                    </div>
+
+
+
+                </div>
+            </div>
+            <div class="footer">
+                <p class="cp-text">
+                    © Copyright 2024 India Weddings. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="maskPageLoader" class="maskLoader">
+    <div>
+      <div style="    margin-bottom: 15px;
+        font-size: 18px;">
+        {{statusText}}
+        <br>
+      </div>
+      <mat-progress-bar style="width: 300px !important" mode="indeterminate"></mat-progress-bar>
+    </div>
+  </div>

@@ -1,0 +1,51 @@
+.table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 1rem;
+    background-color: transparent;
+   }
+   .no-records-msg {
+       border: 1px solid #ffbeb4;
+       padding: 15px;
+       font-size: 12px;
+       background: #ffbeb4;
+       color: #d04242;
+   }
+   
+   
+   tr{
+       font-size: 11px;
+       background-color: #fff !important;
+   }
+   
+   
+   .table th, .table thead th {
+    font-weight: 500;
+   }
+   
+   
+   
+   .table thead th {
+    vertical-align: bottom;
+    border-bottom: 2px solid #dee2e6;
+   }
+   
+   
+   .table th {
+    padding: 1rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+   }
+   
+   
+   .table th, .table thead th {
+    font-weight: 500;
+   }
+   
+   
+   th {
+    text-align: inherit !important;
+   }
+   td {
+       text-align: inherit !important;
+      }

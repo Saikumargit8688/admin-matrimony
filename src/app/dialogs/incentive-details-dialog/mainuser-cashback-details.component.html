@@ -1,0 +1,72 @@
+<div style="padding: 20px;">
+    <div align="center" class="fs25 mb-4 fw600">
+        Incentive Details
+
+    </div>
+
+    <form class="login-form" [formGroup]="referralAmountspercents">
+        <label>Referral Amount ( INR )</label>
+        <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+            <input  matInput formControlName="firstLevelAmount" type="text" class="inputTyp2" placeholder="Enter custom amount"
+                aria-label="Enter Profile Id" />
+            <mat-error aria-hidden="true"
+                *ngIf="!referralAmountspercents.controls['firstLevelAmount'].valid && referralAmountspercents.controls['firstLevelAmount'].touched">
+                Please enter Referral Amount
+            </mat-error>
+        </mat-form-field>
+
+        
+
+        <label>Referral Travel Points</label>
+
+        <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+            <input  matInput formControlName="firstTravelIncentive" type="text" class="inputTyp2" placeholder="Enter Points"
+                aria-label="Enter Sponsor Code" />
+            <mat-error aria-hidden="true"
+                *ngIf="!referralAmountspercents.controls['firstTravelIncentive'].valid && referralAmountspercents.controls['firstTravelIncentive'].touched">
+                Please enter Referral Travel Points
+            </mat-error>
+        </mat-form-field>
+
+        <label>TDS Percentage ( % )</label>
+
+        <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+            <input  matInput formControlName="tdsPercent" type="text" class="inputTyp2" placeholder="Enter TDS percentage"
+                aria-label="Enter Sponsor Code" />
+            <mat-error aria-hidden="true"
+                *ngIf="!referralAmountspercents.controls['tdsPercent'].valid && referralAmountspercents.controls['tdsPercent'].touched">
+                Please enter Referral Travel Points Percentage
+            </mat-error>
+        </mat-form-field>
+
+        <label>Wallet Percentage ( % )</label>
+
+        <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;"> 
+            <input  matInput formControlName="walletPercent" type="text" class="inputTyp2" placeholder="Enter Wallet percentage"
+                aria-label="Enter Sponsor Code" />
+            <mat-error aria-hidden="true"
+                *ngIf="!referralAmountspercents.controls['walletPercent'].valid && referralAmountspercents.controls['walletPercent'].touched">
+                Please enter Referral Travel Points Percentage
+            </mat-error>
+        </mat-form-field>
+
+
+        <label>Promotion Amount ( INR )</label>
+        <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+            <input  matInput formControlName="promotionAmount" type="text" class="inputTyp2" placeholder="Enter custom amount"
+                aria-label="Enter Profile Id" />
+            <mat-error aria-hidden="true"
+                *ngIf="!referralAmountspercents.controls['promotionAmount'].valid && referralAmountspercents.controls['promotionAmount'].touched">
+                Please enter Promotion amount
+            </mat-error>
+        </mat-form-field>
+
+        <mat-checkbox formControlName="promotinCampaign" class="example-margin">Promotion Campaign</mat-checkbox>
+
+    </form>
+    <div align="center">
+        <button (click)="close()" class="btnTyp2">Cancel</button>
+        <button (click)="create()" class="btnTyp1">Update</button>
+
+    </div>
+</div>

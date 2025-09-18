@@ -1,0 +1,34 @@
+div{
+    text-align: left;
+}
+
+/* Hide the original file input */
+.custom-file-input input[type="file"] {
+    display: none;
+  }
+  
+  /* Style the label as a custom button with a background color of #36b9cc */
+  .custom-file-label {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #36b9cc;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  /* Change background color on hover */
+  .custom-file-label:hover {
+    background-color: #2a8f9e;
+  }
+  
+  /* Optional: Display the file name */
+  #fileNameDisplay {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #4e73df;
+  }
+  

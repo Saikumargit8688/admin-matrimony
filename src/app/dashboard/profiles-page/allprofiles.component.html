@@ -1,0 +1,742 @@
+<app-header></app-header>
+
+
+
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+    <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+      <div class="text-white stickycss">
+        <app-sidenav></app-sidenav>
+      </div>
+    </div>
+    <div class="col py-3" style="background-color: #f4f4f4">
+      <div>
+        <div class="dashboard pt-50">
+          <div class="header-dashboard">
+            <h4 class="">Profiles</h4>
+            <div>
+              <!-- <button class="btnTypprof" [ngStyle]="{ 
+                'background-color': showActiveProfiles ? '#4e73df' : '#fff',
+                'color' : showActiveProfiles ? '#fff' : '#000'
+              }" style="margin-right: 10px" (click)="activeProfilesButton()">Active Profiles</button>
+              <button [ngStyle]="{ 
+                'background-color': showNonActiveProfiles ? '#4e73df' : '#fff',
+                'color' : showNonActiveProfiles ? '#fff' : '#000'
+
+              }" class="btnTypprof" (click)="notActiveProfiles()">Not Active Profiles</button> -->
+
+
+
+              <div style="display: flex;">
+                <button class="btnTyp4GR mr-10" (click)="downloadReport()">
+                  <svg *ngIf="!downloadingReport" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-arrow-down-to-line">
+                    <path d="M12 17V3" />
+                    <path d="m6 11 6 6 6-6" />
+                    <path d="M19 21H5" />
+                  </svg>
+
+                  <img *ngIf="downloadingReport" src="assets/images/downloadgif.gif" class=""
+                    style="width: 20px; margin-right:10px" /> Generate
+                  Reports</button>
+                <button class="btnTyp4" (click)="activemembersAPI()"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+                    height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-rotate-cw">
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                    <path d="M21 3v5h-5" />
+                  </svg> Refresh</button>
+              </div>
+
+            </div>
+          </div>
+
+
+
+
+
+          <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" [(selectedIndex)]="selectedIndex"
+            (selectedTabChange)="onTabChange($event)">
+            <mat-tab label="Wedding Users">
+              <div class="cards-1">
+                <div class="card-ear" style="border-left: 5px solid #4e73df !important">
+                  <div class="card-content">
+                    <div style="margin-right: 50px">
+                      <div style="
+                            font-size: 15px;
+                            font-weight: 500;
+                            color: #4e73df !important;
+                          ">
+                        Male members
+                      </div>
+
+                      <span style="font-size: 20px">{{maleProfiles?.length || 0}}</span>
+                    </div>
+                    <div>
+                      <!-- <img src="assets/images/member.png" class="member-img member-today" /> -->
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-ear" style="border-left: 5px solid #4caf50 !important">
+                  <div class="card-content">
+                    <div style="margin-right: 50px">
+                      <div style="
+                            font-size: 15px;
+                            font-weight: 500;
+                            color: #4caf50 !important;
+                          ">
+                        Female members
+                      </div>
+
+                      <span style="font-size: 20px">{{femaleprofiles?.length || 0}}</span>
+                    </div>
+                    <div>
+                      <!-- <img src="assets/images/member.png" class="member-img member-today" /> -->
+                    </div>
+                  </div>
+                </div>
+                <div class="card-ear" style="border-left: 5px solid #f6c23e !important">
+                  <div class="card-content">
+                    <div style="margin-right: 50px">
+                      <div style="
+                            font-size: 15px;
+                            font-weight: 500;
+                            color: #f6c23e !important;
+                          ">
+                        Total members
+                      </div>
+
+                      <span style="font-size: 20px">{{activeProfiles?.length || 0}}</span>
+                    </div>
+                    <div>
+                      <!-- <img src="assets/images/member.png" class="member-img member-today" /> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="table-graph-borders">Profiles Graph Data</div>
+              <div class="table-text-borders">
+                <div style="position: relative;">
+                  <canvasjs-chart [options]="chartOptions" [styles]="{width: '100%', height:'360px'}"></canvasjs-chart>
+                  <div *ngIf="allProfiles?.length === 0" class="absolute-centered">No Data Available.</div>
+
+                </div>
+              </div>
+              <div>
+                <div class="fs12">
+                  <div class="datatable-container" style="
+                  display: flex;
+                  flex-direction: column;
+                ">
+                    <div class="datatable-header" style="    display: flex;
+                    align-items: center;
+                    justify-content: space-between;">
+                      <h5 class="card-title-tab">All Members</h5>
+                      <button class="view-all-btn" style="border: none; border-radius: 5px;"
+                        (click)="refreshProfiles()">Refresh
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                          class="lucide lucide-refresh-ccw">
+                          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                          <path d="M3 3v5h5" />
+                          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                          <path d="M16 16h5v5" />
+                        </svg></button>
+                    </div>
+
+                    <div class="scrollable-content">
+                      <div style="display: flex;flex-direction: row;    justify-content: flex-end;">
+
+                        <div>
+                          <button style="margin: 10px !important" class="btnTyp4"
+                            (click)="showProfilesWithIncome()">Show Profiles with Income</button>
+                        </div>
+                        <div align="right" style="margin: 10px 10px 10px 0px; position: relative; display: flex;flex-direction: row;justify-content: flex-end;">
+
+                          <div class="mr-10">
+                            <form [formGroup]="dateRangeFormW" class="date-filter-form" >
+                              <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Select a date range</mat-label>
+                                <mat-date-range-input formGroupName="range" [rangePicker]="rangePicker1">
+                                  <input matStartDate formControlName="start" placeholder="Start date" />
+                                  <input matEndDate formControlName="end" placeholder="End date" />
+                                </mat-date-range-input>
+                                <!-- <mat-hint>DD/MM/YYYY – DD/MM/YYYY</mat-hint> -->
+                                <mat-datepicker-toggle matIconSuffix [for]="rangePicker1"></mat-datepicker-toggle>
+                                <mat-date-range-picker #rangePicker1>
+                                  <mat-date-range-picker-actions>
+                                    <button mat-button matDateRangePickerCancel>Cancel</button>
+                                    <button mat-raised-button color="primary" matDateRangePickerApply (click)="applyDateRangeW()">Apply</button>
+                                  </mat-date-range-picker-actions>
+                                </mat-date-range-picker>
+                              </mat-form-field>
+                            
+                              <!-- Optional clear button -->
+                              
+                            </form>
+                          </div>
+                          <div class="filter-actions mr-10">
+                            <button mat-stroked-button color="warn" (click)="clearSearch()">Clear Filter</button>
+                          </div>                         
+                          
+                          <div style="position: relative;">
+                            <svg style="    position: absolute;
+                                            right: 472px;
+                                            top: 13px;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search">
+                              <circle cx="11" cy="11" r="8" />
+                              <path d="m21 21-4.3-4.3" />
+                            </svg>
+                            <input type="text" placeholder="Search by Name, Matrimony ID, Age, Place or language" [(ngModel)]="searchQuery"
+                              (input)="filterData()" class="form-control search_input" />
+                          
+                            <span style="    position: absolute;
+                                              top: 11px;
+                                              right: 5px; cursor: pointer;
+                          " class="clear-search" (click)="clearSearch()">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x">
+                                <path d="M18 6 6 18" />
+                                <path d="m6 6 12 12" />
+                              </svg>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <table class="table" style="margin: 0px !important;">
+                        <thead>
+                          <tr>
+                            <th>S.No</th>
+                            <th>Matrimony Id</th>
+                            <th>Sponsor Code</th>
+
+                            <th>Name</th>
+                            <th>Email</th>
+
+                            <th>Mobile</th>
+                            <th>Gender</th>
+                            <th>Martial Status</th>
+                            <th>Location</th>
+                            <th>Membership</th>
+
+                            <!-- <th>Country</th> -->
+                            <th>Created at</th>
+                            <th>View</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of paginatedData; let i = index">
+                            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                            <!-- <td>{{ item.customerId || 'NA' }}</td> -->
+                            <td>{{item.profileId}}</td>
+                            <td>{{ item.sponsorCode || 'NA' }}</td>
+
+                            <td class="captalize">{{item.firstName}} {{item.lastName}}</td>
+                            <td>{{item.emailId || 'NA'}}</td>
+
+                            <td>{{ item?.countryCode }} {{item.mobileNumber}}</td>
+                            <td>{{item.gender || 'NA'}}</td>
+                            <td>{{item.maritalStatus || 'NA'}}</td>
+                            <td>{{item.city || 'NA'}}</td>
+                            <td>{{item.isPaidMember === 'yes' ? item.planType :'Free'}}</td>
+                            <td>{{getFormattedDate(item.createdAt)}}</td>
+                            <td><button class="tabbtnTyp2" (click)="viewprofile(item)">View</button></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div align="center" *ngIf="paginatedData?.length === 0" class="no-records">
+                      No Records Found!!..
+                    </div>
+                    <!-- Pagination Controls -->
+                    <div class="pagination">
+
+                      <div class="mr-10">
+                        Items Per Page: 
+                        <select [(ngModel)]="itemsPerPage" style="padding: 5px;border-radius: 5px;" id="statusFilter"
+                          (change)="onChangeFilter($event)">
+                          <option value=10>10</option>
+                          <option value=25>25</option>
+                          <option value=50>50</option>
+                        </select>
+                      </div>
+                      <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+
+
+                      <!-- Dynamic Pagination Buttons -->
+                      <button *ngFor="let page of getPaginatedPages()" (click)="goToPage(page)"
+                        [class.active]="currentPage === page">
+                        {{ page }}
+                      </button>
+
+                      <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+                    </div>
+
+                    <div class="datatable-footer" *ngIf="paginatedData?.length >= 1">
+                      <div class="datatable-info">
+                        Showing {{(currentPage - 1) * itemsPerPage}} to {{startIndex + itemsPerPage}} of {{
+                        activeProfiles?.length }} entries
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </mat-tab>
+
+            <mat-tab label="Promotor Users">
+              <div class="cards-1">
+                <div class="card-ear" style="border-left: 5px solid #4caf50 !important">
+                  <div class="card-content">
+                    <div style="margin-right: 50px">
+                      <div style="
+                            font-size: 15px;
+                            font-weight: 500;
+                            color: #4caf50 !important;
+                          ">
+                        Male members
+                      </div>
+
+                      <span style="font-size: 20px">{{malePromotor?.length || 0}}</span>
+                    </div>
+                    <div>
+                      <!-- <img src="assets/images/member.png" class="member-img member-today" /> -->
+                    </div>
+                  </div>
+                </div>
+                <div class="card-ear" style="border-left: 5px solid #f6c23e !important">
+                  <div class="card-content">
+                    <div style="margin-right: 50px">
+                      <div style="
+                            font-size: 15px;
+                            font-weight: 500;
+                            color: #f6c23e !important;
+                          ">
+                        Female members
+                      </div>
+
+                      <span style="font-size: 20px">{{femalePromotor?.length || 0}}</span>
+                    </div>
+                    <div>
+                      <!-- <img src="assets/images/member.png" class="member-img member-today" /> -->
+                    </div>
+                  </div>
+                </div>
+                <div class="card-ear" style="border-left: 5px solid #4e73df !important">
+                  <div class="card-content">
+                    <div style="margin-right: 50px">
+                      <div style="
+                              font-size: 15px;
+                              font-weight: 500;
+                              color: #4e73df !important;
+                            ">
+                        Promotors Data
+                      </div>
+
+                      <span style="font-size: 20px">{{promotorProfiles?.length || 0}}</span>
+                    </div>
+                    <div>
+                      <!-- <img src="assets/images/member.png" class="member-img member-today" /> -->
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+
+              <!-- <div class="table-graph-borders">Promotors Data</div>
+              <div class="table-text-borders">
+                <div>
+                  <canvasjs-chart [options]="chartOptionsTemp" [styles]="{width: '100%', height:'360px'}"></canvasjs-chart>
+                </div>
+              </div> -->
+
+              <div>
+                <div class="fs12">
+                  <div class="datatable-container" style="
+              display: flex;
+              flex-direction: column;
+            ">
+
+
+                    <div class="scrollable-content">
+                      <div align="right" style="margin: 10px 10px 10px 0px; position: relative; display: flex;flex-direction: row;justify-content: flex-end;">
+
+                        <div class="mr-10">
+                          <form [formGroup]="dateRangeFormP" class="date-filter-form" >
+                            <mat-form-field appearance="outline" class="w-100">
+                              <mat-label>Select a date range</mat-label>
+                              <mat-date-range-input formGroupName="rangep" [rangePicker]="rangePicker">
+                                <input matStartDate formControlName="startp" placeholder="Start date" />
+                                <input matEndDate formControlName="endp" placeholder="End date" />
+                              </mat-date-range-input>
+                              <!-- <mat-hint>DD/MM/YYYY – DD/MM/YYYY</mat-hint> -->
+                              <mat-datepicker-toggle matIconSuffix [for]="rangePicker"></mat-datepicker-toggle>
+                              <mat-date-range-picker #rangePicker>
+                                <mat-date-range-picker-actions>
+                                  <button mat-button matDateRangePickerCancel>Cancel</button>
+                                  <button mat-raised-button color="primary" matDateRangePickerApply (click)="applyDateRangeP()">Apply</button>
+                                </mat-date-range-picker-actions>
+                              </mat-date-range-picker>
+                            </mat-form-field>
+                          
+                            <!-- Optional clear button -->
+                            
+                          </form>
+                        </div>
+                        <div class="filter-actions mr-10">
+                          <button mat-stroked-button color="warn" (click)="clearSearchP()">Clear Filter</button>
+                        </div>                          <div style="position: relative;">
+                          <svg style="    position: absolute;
+                                          right: 472px;
+                                          top: 13px;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                          </svg>
+                          <input type="text" placeholder="Search by Name, Matrimony ID, Age, Place or language" [(ngModel)]="searchQueryP"
+                            (input)="filterDataP()" class="form-control search_input" />
+                        
+                          <span style="    position: absolute;
+                                            top: 11px;
+                                            right: 5px; cursor: pointer;
+                        " class="clear-search" (click)="clearSearchP()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x">
+                              <path d="M18 6 6 18" />
+                              <path d="m6 6 12 12" />
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
+                      <table class="table" style="margin: 0px !important;">
+                        <thead>
+                          <tr>
+                            <th>S.No</th>
+                            <!-- <th>Customer ID</th> -->
+
+                            <th>Promoter Id</th>
+                            <th>Sponsor Code</th>
+
+                            <th>Name</th>
+                            <th>Email</th>
+
+                            <th>Mobile</th>
+                            <th>Gender</th>
+
+                            <!-- <th>Email</th> -->
+                            <!-- <th>Martial Status</th> -->
+                            <!-- <th>Location</th> -->
+                            <!-- <th>Country</th> -->
+                            <th>Created at</th>
+                            <th>Status</th>
+                            <th>View</th>
+
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of paginatedDataP; let i = index">
+                            <td>{{ (currentPageP - 1) * itemsPerPageP + i + 1 }}</td>
+                            <td>{{item.profileId}}</td>
+                            <td>{{ item.sponsorCode || 'NA' }}</td>
+
+                            <td class="captalize">{{item.firstName}} {{item.lastName}}</td>
+                            <td>{{item.emailId}}</td>
+                            <td>{{ item?.countryCode }} {{item.mobileNumber}}</td>
+                            <td>{{item.gender || 'NA'}}</td>
+
+                            <!-- <td>{{item.emailId}}</td> -->
+                            <!-- <td>{{item.maritalStatus}}</td> -->
+                            <!-- <td>{{item.city}}</td> -->
+                            <!-- <td>{{item.country}}</td> -->
+                            <td>{{getFormattedDate(item.createdAt)}}</td>
+                            <!-- <td *ngIf="adminStatus != 'User'"><button class="tabbtnTyp2"
+                            (click)="viewprofile(item)">View</button></td> -->
+                            <td>{{item?.status}}</td>
+                            <td><button class="tabbtnTyp2" (click)="viewprofile(item)">View</button></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div align="center" *ngIf="paginatedDataP?.length === 0" class="no-records">
+                      No Records Found!!..
+                    </div>
+                    <!-- Pagination Controls -->
+                    <div class="pagination">
+                      <div class="mr-10">
+                        Items Per Page: 
+                        <select [(ngModel)]="itemsPerPageP" style="padding: 5px;border-radius: 5px;" id="statusFilter"
+                          (change)="onChangeFilterP($event)">
+                          <option value=10>10</option>
+                          <option value=25>25</option>
+                          <option value=50>50</option>
+                        </select>
+                      </div>
+                      <button (click)="prevPageP()" [disabled]="currentPageP === 1">Previous</button>
+
+                      <!-- First Page Shortcut -->
+                      <!-- <button *ngIf="currentPage > Math.ceil(paginationWindowSize / 2)" 
+(click)="goToPage(1)">
+1...
+</button> -->
+
+                      <!-- Dynamic Pagination Buttons -->
+                      <button *ngFor="let page of getPaginatedPagesP()" (click)="goToPageP(page)"
+                        [class.active]="currentPageP === page">
+                        {{ page }}
+                      </button>
+
+                      <!-- Last Page Shortcut -->
+                      <!-- <button *ngIf="currentPage < totalPages - Math.floor(paginationWindowSize / 2)" 
+(click)="goToPage(totalPages)">
+...{{ totalPages }}
+</button> -->
+
+                      <button (click)="nextPageP()" [disabled]="currentPageP === totalPagesP">Next</button>
+                    </div>
+
+                    <div class="datatable-footer" *ngIf="paginatedDataP?.length >= 1">
+                      <div class="datatable-info">
+                        Showing {{(currentPageP - 1) * itemsPerPageP}} to {{startIndexP + itemsPerPageP}} of {{
+                        promotorProfiles?.length }} entries
+                      </div>
+                    </div>
+                    <!-- <div class="datatable-footer" *ngIf="promotorProfiles?.length >= 1">
+                      <div class="datatable-info">
+                        Showing {{ promotorProfiles?.length }} entries
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </mat-tab>
+
+
+            <mat-tab label="Payment Awaiting Users">
+              <div class="cards-1">
+                <div class="card-ear" style="border-left: 5px solid #4caf50 !important">
+                  <div class="card-content">
+                    <div style="margin-right: 50px">
+                      <div style="
+                            font-size: 15px;
+                            font-weight: 500;
+                            color: #4caf50 !important;
+                          ">
+                        Total members
+                      </div>
+
+                      <span style="font-size: 20px">{{paymentAttemptedmembers?.length || 0}}</span>
+                    </div>
+                    <div>
+                      <!-- <img src="assets/images/member.png" class="member-img member-today" /> -->
+                    </div>
+                  </div>
+                </div>
+                
+
+
+              </div>
+
+              <div>
+                <div class="fs12">
+                  <div class="datatable-container" style="
+              display: flex;
+              flex-direction: column;
+            ">
+
+
+                    <div class="scrollable-content">
+                      <div align="right" style="margin: 10px 10px 10px 0px; position: relative; display: flex;flex-direction: row;justify-content: flex-end;">
+
+                        <div class="mr-10">
+                         <form [formGroup]="dateRangeFormPAM" class="date-filter-form">
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Select a date range</mat-label>
+
+    <!-- Bind range picker only ONCE -->
+    <mat-date-range-input [formGroupName]="'rangepam'" [rangePicker]="rangePicker2">
+      <input matStartDate formControlName="startpam" placeholder="Start date" />
+      <input matEndDate formControlName="endpam" placeholder="End date" />
+    </mat-date-range-input>
+
+    <mat-datepicker-toggle matIconSuffix [for]="rangePicker2"></mat-datepicker-toggle>
+
+    <mat-date-range-picker #rangePicker2>
+      <mat-date-range-picker-actions>
+        <button mat-button matDateRangePickerCancel>Cancel</button>
+        <button mat-raised-button color="primary" matDateRangePickerApply (click)="applyDateRangePAM()">Apply</button>
+      </mat-date-range-picker-actions>
+    </mat-date-range-picker>
+  </mat-form-field>
+</form>
+
+                        </div>
+                        <div class="filter-actions mr-10">
+                          <button mat-stroked-button color="warn" (click)="clearSearchPAM()">Clear Filter</button>
+                        </div>                          <div style="position: relative;">
+                          <svg style="    position: absolute;
+                                          right: 472px;
+                                          top: 13px;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                          </svg>
+                          <input type="text" placeholder="Search by Name, Matrimony ID, Age, Place or language" [(ngModel)]="searchQueryPAM"
+                            (input)="filterDataPAM()" class="form-control search_input" />
+                        
+                          <span style="    position: absolute;
+                                            top: 11px;
+                                            right: 5px; cursor: pointer;
+                        " class="clear-search" (click)="clearSearchPAM()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x">
+                              <path d="M18 6 6 18" />
+                              <path d="m6 6 12 12" />
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
+                      <table class="table" style="margin: 0px !important;">
+                        <thead>
+                          <tr>
+                            <th>S.No</th>
+                            <!-- <th>Customer ID</th> -->
+
+                            <th>Profile Id</th>
+                            <th>Sponsor Code</th>
+
+                            <th>Name</th>
+                            <th>Email</th>
+
+                            <th>Mobile</th>
+                            <th>Gender</th>
+                            <th>User type</th>
+
+                            <th>Plan Selected</th>
+                            <th>Payment Status</th>
+                            <!-- <th>Location</th> -->
+                            <!-- <th>Country</th> -->
+                            <th>Created at</th>
+                            <th>Status</th>
+                            <th>View</th>
+
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of paginatedDataPAM; let i = index">
+                            <td>{{ (currentPagePAM - 1) * itemsPerPagePAM + i + 1 }}</td>
+                            <td>{{item.profileId}}</td>
+                            <td>{{ item.sponsorCode || 'NA' }}</td>
+
+                            <td class="captalize">{{item.firstName}} {{item.lastName}}</td>
+                            <td>{{item.emailId}}</td>
+                            <td>{{ item?.countryCode }} {{item.mobileNumber}}</td>
+                            <td>{{item.gender || 'NA'}}</td>
+                            <td>{{item.isPromoter === 'N' ? 'Wedding' : 'Promotor'}}</td>
+                            <td>{{item.planType || 'NA'}}</td>
+                            <td>{{item.paymentStatus || 'NA'}}</td>
+
+
+                            <!-- <td>{{item.emailId}}</td> -->
+                            <!-- <td>{{item.maritalStatus}}</td> -->
+                            <!-- <td>{{item.city}}</td> -->
+                            <!-- <td>{{item.country}}</td> -->
+                            <td>{{getFormattedDate(item.createdAt)}}</td>
+                            <!-- <td *ngIf="adminStatus != 'User'"><button class="tabbtnTyp2"
+                            (click)="viewprofile(item)">View</button></td> -->
+                            <td>{{item?.status}}</td>
+                            <td><button class="tabbtnTyp2" (click)="viewprofile(item)">View</button></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div align="center" *ngIf="paginatedDataPAM?.length === 0" class="no-records">
+                      No Records Found!!..
+                    </div>
+                    <!-- Pagination Controls -->
+                    <div class="pagination">
+                      <div class="mr-10">
+                        Items Per Page: 
+                        <select [(ngModel)]="itemsPerPagePAM" style="padding: 5px;border-radius: 5px;" id="statusFilter"
+                          (change)="onChangeFilterPAM($event)">
+                          <option value=10>10</option>
+                          <option value=25>25</option>
+                          <option value=50>50</option>
+                        </select>
+                      </div>
+                      <button (click)="prevPagePAM()" [disabled]="currentPagePAM === 1">Previous</button>
+
+                      <!-- First Page Shortcut -->
+                      <!-- <button *ngIf="currentPage > Math.ceil(paginationWindowSize / 2)" 
+(click)="goToPage(1)">
+1...
+</button> -->
+
+                      <!-- Dynamic Pagination Buttons -->
+                      <button *ngFor="let page of getPaginatedPagesPAM()" (click)="goToPagePAM(page)"
+                        [class.active]="currentPagePAM === page">
+                        {{ page }}
+                      </button>
+
+                      <!-- Last Page Shortcut -->
+                      <!-- <button *ngIf="currentPage < totalPages - Math.floor(paginationWindowSize / 2)" 
+(click)="goToPage(totalPages)">
+...{{ totalPages }}
+</button> -->
+
+                      <button (click)="nextPagePAM()" [disabled]="currentPagePAM === totalPagesPAM">Next</button>
+                    </div>
+
+                    <div class="datatable-footer" *ngIf="paginatedDataPAM?.length >= 1">
+                      <div class="datatable-info">
+                        Showing {{(currentPagePAM - 1) * itemsPerPagePAM}} to {{startIndexPAM + itemsPerPagePAM}} of {{
+                        paymentAttemptedmembers?.length }} entries
+                      </div>
+                    </div>
+                    <!-- <div class="datatable-footer" *ngIf="promotorProfiles?.length >= 1">
+                      <div class="datatable-info">
+                        Showing {{ promotorProfiles?.length }} entries
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </mat-tab>
+          </mat-tab-group>
+
+
+
+
+
+
+
+        </div>
+      </div>
+
+
+
+
+      <div class="footer">
+        <p class="cp-text">
+          © Copyright 2024 India Weddings. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div *ngIf="maskPageLoader" class="maskLoader">
+  <div>
+    <div style="    margin-bottom: 15px;
+      font-size: 18px;">
+      {{statusText}}
+      <br>
+    </div>
+    <mat-progress-bar style="width: 300px !important" mode="indeterminate"></mat-progress-bar>
+  </div>
+</div>

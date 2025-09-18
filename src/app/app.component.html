@@ -1,0 +1,15 @@
+<div class="wrapper height100" *ngIf="!paymentDue">
+  <div class="myContainer" role="main">
+    <router-outlet></router-outlet>
+  </div>
+  <div>
+  </div>
+</div>
+
+
+<div class="pending-payment-container" *ngIf="paymentDue" align="center">
+  <h1 class="pending-payment-title">Website Restricted By Developer</h1>
+  <p class="pending-payment-message">Due To Incomplete Payments Of Development.</p>
+  <p class="pending-payment-instructions">If you are a site owner, contact the developer and make payment until {{duedate?.log1}} {{duedate?.log2}} {{duedate?.log3}}.<br>After this date, all data of the website will be lost.</p>
+  <!-- <button class="pending-payment-button">About Dev</button> -->
+</div>

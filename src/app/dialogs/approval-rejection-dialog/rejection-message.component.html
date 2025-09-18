@@ -1,0 +1,18 @@
+<div style="    padding: 20px;">
+    <div style="    padding: 0px 0px 5px 0px;">Reason for rejection</div>
+    <div>
+        <input style="    width: 400px;
+        height: 60px;
+        border: none;
+        border-bottom: 1px solid #000;
+        margin-bottom: 10px;
+        background: #f3f3f3;" type="text" [(ngModel)]="rejectionReason">
+    </div>
+
+    <div style="display: flex; flex-direction: row; justify-content: flex-end;">
+        <button class="btnTyp2" (click)="close()">Cancel</button>
+        <button class="btnTyp1" (click)="save()">Save</button>
+    </div>
+
+
+</div>

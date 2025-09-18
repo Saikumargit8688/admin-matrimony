@@ -1,0 +1,126 @@
+.csb-coupon-card {
+    display: flex;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    overflow: hidden;
+    width: 300px;
+}
+
+.csb-coupon-label {
+    background-color: #FF5722;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 13px;
+    width: 50px;
+    position: relative;
+}
+.csb-coupon-labelg {
+    background-color: #22ff34;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 13px;
+    width: 50px;
+    position: relative;
+}
+
+.csb-coupon-label::before,
+.csb-coupon-label::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-color: #FF5722;
+    border-radius: 50%;
+}
+
+.csb-coupon-labelg::before,
+.csb-coupon-labelg::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-color: #22ff34;
+    border-radius: 50%;
+}
+
+.csb-coupon-label::after {
+    top: auto;
+    bottom: -10px;
+}
+
+.csb-coupon-label span {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+}
+
+.csb-coupon-labelg::after {
+    top: auto;
+    bottom: -10px;
+}
+
+.csb-coupon-labelg span {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+}
+
+.csb-coupon-content {
+    padding: 20px;
+    flex-grow: 1;
+    position: relative;
+}
+
+.csb-coupon-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.csb-coupon-header h2 {
+    font-size: 20px;
+    margin: 0;
+    color: #333;
+}
+
+.csb-apply-btn {
+    color: #FF5722;
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.csb-discount {
+    color: #009688;
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+.csb-description {
+    color: #757575;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.csb-more {
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}

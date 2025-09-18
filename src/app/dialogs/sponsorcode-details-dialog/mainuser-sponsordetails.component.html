@@ -1,0 +1,35 @@
+<div style="padding: 20px;">
+    <div align="center" class="fs25 mb-4 fw600">
+        Sponsor Details
+
+    </div>
+
+    <form class="login-form" [formGroup]="sponsorDetails">
+        <label>Profile Id</label>
+        <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+            <input placeholder="Profile Id" matInput formControlName="Profile" type="text" class="inputTyp2"
+                aria-label="Enter Profile Id" />
+            <mat-error aria-hidden="true"
+                *ngIf="!sponsorDetails.controls['Profile'].valid && sponsorDetails.controls['Profile'].touched">
+                Please enter Profile Id
+            </mat-error>
+        </mat-form-field>
+
+        <label>Sponsor Code / Referral Id</label>
+
+        <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+            <input placeholder="Sponsor code" matInput formControlName="Sponsor" type="text" class="inputTyp2"
+                aria-label="Enter Sponsor Code" />
+            <mat-error aria-hidden="true"
+                *ngIf="!sponsorDetails.controls['Sponsor'].valid && sponsorDetails.controls['Sponsor'].touched">
+                Please enter Sponsor Code / Referral Id
+            </mat-error>
+        </mat-form-field>
+
+    </form>
+    <div align="center">
+        <button (click)="close()" class="btnTyp2">Cancel</button>
+        <button (click)="create()" class="btnTyp1">Update</button>
+
+    </div>
+</div>

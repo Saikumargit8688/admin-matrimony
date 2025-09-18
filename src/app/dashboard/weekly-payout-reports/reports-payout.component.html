@@ -1,0 +1,194 @@
+<app-header></app-header>
+<div class="container-fluid">
+    <div class="row flex-nowrap">
+        <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+            <div class="text-white stickycss">
+                <app-sidenav></app-sidenav>
+            </div>
+        </div>
+        <div class="col py-3" style="background-color: #f4f4f4">
+
+            <div>
+                <div class="dashboard pt-50" style="display: flex;padding-top: 60px; justify-content: space-between;">
+                    <div class="header-dashboard">
+                        <h4>Weekly Payout Reports</h4>
+                    </div>
+                    <!-- <div>
+                        <div style="display: flex;">
+                            <button class="btnTyp4GR mr-10" (click)="exportToExcel()">
+                                Generate
+                                Reports</button>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+
+            <div align="center" class="mb-2" style="margin-top: 20px;">
+                <form [formGroup]="reportsForm" style="    display: flex;
+                    flex-direction: row;
+                ">
+                    <div style="margin-right: 15px;">
+                        <div><label style="position: relative;right: 60px;">Select Year:</label>
+                        </div>
+                        <div>
+                            <mat-form-field appearance="outline">
+                                <mat-select placeholder="Select year" formControlName="year"
+                                    (selectionChange)="onChangeYear($event)">
+                                    <mat-option *ngFor="let item of years" [value]="item">{{item}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div> <label style="position: relative;right: 52px;">Week
+                                number:</label></div>
+                        <div>
+                            <mat-form-field appearance="outline">
+
+                                <mat-select placeholder="Select week no" formControlName="week"
+                                    (selectionChange)="onChangeWeek($event)">
+                                    <mat-option *ngFor="let item of weeksJson"
+                                        [value]="item.weekNumber"
+                                        (click)="onclickWeek(item)">{{item?.weekNumber}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <div *ngIf="showWeeklyReports" style="display: flex; justify-content: space-between;">
+
+                <div class="fs15 lht mb-4">
+
+                    For Year: <strong>{{selectedWeekData?.year}}</strong><br>
+                    Week Number: <strong>{{selectedWeekData?.weekNumber}}</strong><br>
+                    Between Dates: <strong>{{selectedWeekData?.betweenDates}}</strong> <br>
+                </div>
+
+                <div align="right">
+                    <button (click)="exportToExcel()" class="btnTyp1">Export excel</button>
+                </div>
+            </div>
+
+            <div>
+                
+                <div class="fs12" *ngIf="showWeeklyReports">
+                    <div class="datatable-container" style="
+          display: flex;
+          flex-direction: column;
+        ">
+
+                        <div class="datatable-header">
+                            <h5 class="card-title-tab">Payout Users Reports</h5>
+                        </div>
+
+                        <div class="scrollable-content">
+                            <div class="re-w80">
+                                <div class="fs12 overflows">
+                                    <!-- <div align="right" style="margin: 10px 10px 10px 0px; position: relative;">
+                                        <svg style="    position: absolute;
+                                        right: 374px;
+                                        top: 7px;" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search">
+                                            <circle cx="11" cy="11" r="8" />
+                                            <path d="m21 21-4.3-4.3" />
+                                        </svg>
+                                        <input type="text"
+                                            placeholder="Search by Name, Matrimony ID, Customer ID, Email"
+                                            [(ngModel)]="searchQuery" (input)="filterData()" class="form-control"
+                                            style="width: 400px; font-size: 13px;padding-left:30px" />
+                                    </div> -->
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Sl No</th>
+                                                <th>Name</th>
+                                                <th>Profile Id</th>
+                                                <th>Referral Amount</th>
+                                                <!-- <th>Promotion Amount</th> -->
+                                                <th>Bank account Name</th>
+                                                <th>Bank account Number</th>
+                                                <th>IFSC Code</th>
+                                                <th>Plan Name</th>
+                                                <th>Status</th>
+                                                <th>Settled</th>
+                                                <th>Request bank details</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody *ngIf="weeklyPayoutUsersMergedData?.length >= 1">
+                                            <tr *ngFor="let data of weeklyPayoutUsersMergedData; let i = index">
+                                                <td>{{i +1 }}</td>
+                                                <td style="text-transform: capitalize;">{{ data.firstName || 'NA' }}
+                                                </td>
+                                                <td>{{ data.profileId || 'NA' }}</td>
+                                                <td><img src="assets/images/indian-rupee.svg" width="11" alt="indian rupee symbol"> {{data.netamount || '0'}}</td>
+                                                <!-- <td><img src="assets/images/indian-rupee.svg" width="11" alt="indian rupee symbol"> {{data.promotionEarnings || '0'}}</td> -->
+
+                                                <td>{{data.accountHolderName || 'NA' }}</td>
+                                                <td>{{data.accountNumber  || 'NA' }}</td>
+                                                <td>{{data.ifscCode  || 'NA' }}</td>
+                                                <!-- <td>{{data?.paymentStatus === 'PAID' ? data.planName : 'FREE' }}</td> -->
+                                                <td>{{ data?.planName }}</td>
+
+                                                <td>{{data.paymentStatus}}</td>
+                                                <td><button *ngIf="data?.paymentStatus !== 'PAID'" (click)="confirmUpdate(data)"
+                                                        class="tabbtnTyp2">Update Status</button> <button *ngIf="data?.paymentStatus === 'PAID'" (click)="revertUpdateSequential(data)"
+                                                        class="tabbtnTyp21">Revert Status</button> 
+                                                        <!-- <span *ngIf="data?.paymentStatus === 'PAID'" >Settlement Done</span> -->
+                                                </td>
+                                                <td><button *ngIf="!data?.accountNumber" (click)="requestbankDetails(data)" class="tabbtnTyp22">Request</button></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+
+                                    <div>
+
+                                        <!-- <div align="center" *ngIf="weeklyPayoutUsers?.length === 0" style="padding: 10px;
+                                        font-size: 13px;
+                                        background: #fff;
+                                        border: 1px solid #e8e8e8;" class="mb-2">
+                                            No Details found!
+                                        </div> -->
+                                        <!-- <div align="center" *ngIf="isLoading && weeklyPayoutUsers?.length === 0" style="    padding: 15px;font-size:14px;
+                                        background: #fff;">
+                                            <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                            Loading data...
+                                        </div> -->
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div align="center" *ngIf="weeklyPayoutUsersMergedData?.length === 0" class="no-records">
+                            No Records Found!!..
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <p class="cp-text">
+                    © Copyright 2024 India Weddings. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="maskPageLoader" class="maskLoader">
+    <div>
+        <div style="    margin-bottom: 15px;
+        font-size: 18px;">
+            {{statusText}}
+            <br>
+        </div>
+        <mat-progress-bar style="width: 300px !important" mode="indeterminate"></mat-progress-bar>
+    </div>
+</div>

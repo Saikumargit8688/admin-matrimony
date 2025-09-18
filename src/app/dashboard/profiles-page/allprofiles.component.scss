@@ -1,0 +1,34 @@
+// .cards {
+//     display: flex;
+//     flex-direction: row;
+//     // justify-content: space-between;
+// }
+
+.card-ear {
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 22%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 20px 15px;
+    margin: 10px;
+    position: relative;
+}
+
+.card-content {
+    flex-grow: 1;
+    text-align: left;
+
+    display: flex;
+}
+
+// .datatable thead tr th {
+//     position: sticky;
+//     top: 0;
+//     background-color: #fff;
+//     /* Optional: Set a background color for the header */
+//     z-index: 1;
+//     /* Ensure the header stays on top of the content */
+// }

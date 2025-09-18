@@ -1,0 +1,120 @@
+<app-header></app-header>
+<div class="container-fluid">
+    <div class="row flex-nowrap">
+        <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+            <div class="text-white stickycss">
+                <app-sidenav></app-sidenav>
+            </div>
+        </div>
+        <div class="col py-3" style="background-color: #f4f4f4">
+
+            <div>
+                <div class="dashboard pt-50">
+                    <div class="header-dashboard">
+                        <h4>Deleted Profiles</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="fs12">
+                    <div class="datatable-container" style="
+          display: flex;
+          flex-direction: column;">
+
+                        <div class="datatable-header">
+                            <h5 class="card-title-tab">Deleted Users</h5>
+                        </div>
+
+                        <div *ngIf="paginatedDataDelete?.length> 0" class="">
+                            <div class="re-w80">
+
+                                <div class="fs12 overflows">
+                                    <table class="table" style="margin: 0;">
+                                        <thead>
+                                            <tr>
+                                                <th>S.No</th>
+                                                <!-- <th>Name</th> -->
+                                                <th>Customer Id</th>
+                                                <th>Profile Id</th>
+                                                <th>Deleted Date</th>
+                                                <th>Reason</th>
+                                                <!-- <th>View</th> -->
+                                            </tr>
+                                        </thead>
+                                        <tbody *ngIf="paginatedDataDelete?.length >= 1">
+                                            <tr *ngFor="let data of paginatedDataDelete; let i = index">
+                                                <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                                                <!-- <td style="text-transform: capitalize;">{{ data.customer_data[0]?.first_name || 'NA' }}</td> -->
+
+                                                <td style="text-transform: capitalize;">{{ data.customer_id || 'NA' }}
+                                                </td>
+                                                <td style="text-transform: capitalize;">{{
+                                                    data.customer_data[0]?.profile_id || 'NA' }}</td>
+
+                                                <td>{{getFormattedDate(data?.deleted_at)}}</td>
+                                                <!-- <td>{{ data.customer_id || 'NA' }}</td> -->
+                                                <td>{{data.reason || data?.source}}</td>
+                                                <!-- <td><button (click)="viewprofile(data)" class="btnTyp1">View</button></td> -->
+                                                <!-- <td>{{data.reportedAt || 'NA' }}</td> -->
+
+                                            </tr>
+
+
+                                        </tbody>
+                                    </table>
+
+
+                                    <div *ngIf="paginatedDataDelete?.length === 0">
+
+                                        <div align="center" *ngIf="!isLoading" style="padding: 10px;
+                                        font-size: 13px;
+                                        background: #fff;
+                                        border: 1px solid #e8e8e8;" class="mb-2">
+                                            No Details found!
+                                        </div>
+                                        <div align="center" *ngIf="isLoading" style="    padding: 15px;font-size:14px;
+                                        background: #fff;">
+                                            <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                            Loading data...
+                                        </div>
+                                    </div>
+
+                                    <!-- Pagination Controls -->
+                                    <div class="pagination">
+                                        <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+                                        <!-- Dynamic Pagination Buttons -->
+                                        <button *ngFor="let page of getPaginatedPages()" (click)="goToPage(page)"
+                                            [class.active]="currentPage === page">
+                                            {{ page }}
+                                        </button>
+                                        <button (click)="nextPage()"
+                                            [disabled]="currentPage=== totalPages">Next</button>
+                                    </div>
+
+                                    <!-- <div align="center">Please Get Paid Membership To Receive Rewards</div> -->
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div align="center" *ngIf="paginatedDataDelete?.length === 0" class="no-records">
+                            No Records Found!!..
+                        </div>
+
+                        <!-- <div class="datatable-footer" *ngIf="paginatedDataDelete?.length >= 1">
+                            <div class="datatable-info">
+                                Showing {{ paginatedDataDelete?.length }} entries
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <p class="cp-text">
+                    © Copyright 2024 India Weddings. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

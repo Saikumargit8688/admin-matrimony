@@ -1,0 +1,296 @@
+<h2 mat-dialog-title>Payment Details</h2>
+<!-- <hr> -->
+<mat-dialog-content class="mat-typography">
+    <div *ngIf="data.name === 'addnewoffline'">
+        <div style="display: flex;
+                            flex-direction: row;
+                            align-items: baseline;
+                            justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Account Name* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="offlineForm.accountname">
+                </mat-form-field>
+            </div>
+        </div>
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Account Number* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="offlineForm.accountno">
+                </mat-form-field>
+            </div>
+        </div>
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Account Type* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="offlineForm.acconttype">
+                </mat-form-field>
+            </div>
+        </div>
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                IFSC* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="offlineForm.accountifsc">
+                    <!-- <textarea matInput type="text"></textarea> -->
+                </mat-form-field>
+            </div>
+        </div>
+
+
+
+        <div style="    display: flex;margin-bottom: 20px;
+                                                                    flex-direction: row;
+                                                                    align-items: center;
+                                                                    justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Logo* :
+            </div>
+            <div style="width:45%">
+                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInput id="fileInput"
+                    (change)="onFileChangeUL($event)">
+                <br>
+                <div>
+                    Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg | gif |
+                    bmp.
+                </div>
+            </div>
+            <div>
+                <img [src]="bankImage" style="width: 100px" />
+            </div>
+        </div>
+
+        <div style="    display: flex;margin-bottom: 20px;
+                                                                    flex-direction: row;
+                                                                    align-items: center;
+                                                                    justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Status* :
+            </div>
+            <div style="width:40%">
+                <mat-radio-group aria-label="Select an option" [(ngModel)]="offlineForm.status">
+                    <mat-radio-button value="Approved">Approved</mat-radio-button>
+                    <mat-radio-button value="Un Approved">Un Approved</mat-radio-button>
+                </mat-radio-group>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="data.name === 'addnewscan'">
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                UPI Id* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="scanForm.upiid">
+                </mat-form-field>
+            </div>
+        </div>
+
+
+        <div style="    display: flex;margin-bottom: 20px;
+                                                                    flex-direction: row;
+                                                                    align-items: center;
+                                                                    justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Logo* :
+            </div>
+            <div style="width:45%">
+                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInput id="fileInput"
+                    (change)="onFileChangelogo($event)">
+                <br>
+                <div>
+                    Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg | gif |
+                    bmp.
+                </div>
+            </div>
+            <div>
+                <img [src]="logo" style="width: 100px" />
+            </div>
+        </div>
+
+        <div style="    display: flex;margin-bottom: 20px;
+                                                                    flex-direction: row;
+                                                                    align-items: center;
+                                                                    justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                QR Code* :
+            </div>
+            <div style="width:45%">
+                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInput id="fileInput"
+                    (change)="onFileChangeQR($event)">
+                <br>
+                <div>
+                    Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg | gif |
+                    bmp.
+                </div>
+            </div>
+            <div>
+                <img [src]="qrImage" style="width: 100px" />
+            </div>
+        </div>
+
+        <div style="    display: flex;margin-bottom: 20px;
+                                                                    flex-direction: row;
+                                                                    align-items: center;
+                                                                    justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Status* :
+            </div>
+            <div style="width:40%">
+                <mat-radio-group aria-label="Select an option" [(ngModel)]="scanForm.status">
+                    <mat-radio-button value="Approved">Approved</mat-radio-button>
+                    <mat-radio-button value="Un Approved">Un Approved</mat-radio-button>
+                </mat-radio-group>
+            </div>
+        </div>
+    </div>
+
+    <!-- add all payments -->
+
+    <div *ngIf="data.name === 'addall'">
+        <div style="display: flex;
+                            flex-direction: row;
+                            align-items: baseline;
+                            justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Payer Name* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="paymentGateway.name">
+                </mat-form-field>
+            </div>
+        </div>
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Email* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="paymentGateway.email">
+                </mat-form-field>
+            </div>
+        </div>
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+               Description* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="paymentGateway.description">
+                </mat-form-field>
+            </div>
+        </div>
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Key* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="paymentGateway.key">
+                    <!-- <textarea matInput type="text"></textarea> -->
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div style="    display: flex;
+                                            flex-direction: row;
+                                            align-items: baseline;
+                                            justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Salt* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="paymentGateway.salt">
+                    <!-- <textarea matInput type="text"></textarea> -->
+                </mat-form-field>
+            </div>
+        </div>
+
+
+
+        <div style="    display: flex;margin-bottom: 20px;
+                                                                    flex-direction: row;
+                                                                    align-items: center;
+                                                                    justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Logo* :
+            </div>
+            <div style="width:45%">
+                <input type="file" accept=".jpg, .jpeg, .png,.webp, .avif, .jpg" #fileInput id="fileInput"
+                    (change)="onFileChangeAll($event)">
+                <br>
+                <div>
+                    Allowed Maximum File size up to 3MB. <br> File type jpg | png | jpeg | gif |
+                    bmp.
+                </div>
+            </div>
+            <div>
+                <img [src]="paymentLogo" style="width: 100px" />
+            </div>
+        </div>
+
+        <div style="    display: flex;margin-bottom: 20px;
+                                                                    flex-direction: row;
+                                                                    align-items: center;
+                                                                    justify-content: flex-start;">
+            <div style="width:24%;color: #000">
+                Status* :
+            </div>
+            <div style="width:40%">
+                <mat-radio-group aria-label="Select an option" [(ngModel)]="paymentGateway.status">
+                    <mat-radio-button value="Approved">Approved</mat-radio-button>
+                    <mat-radio-button value="Un Approved">Un Approved</mat-radio-button>
+                </mat-radio-group>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+<hr>
+<mat-dialog-actions align="end">
+    <button mat-button class="btnTyp2" mat-dialog-close>Close</button>
+    <button mat-button class="btnTyp1" (click)="save()">Save</button>
+</mat-dialog-actions>

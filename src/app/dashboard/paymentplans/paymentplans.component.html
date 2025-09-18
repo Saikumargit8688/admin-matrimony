@@ -1,0 +1,214 @@
+<app-header></app-header>
+
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+    <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+      <div class="text-white stickycss">
+        <app-sidenav></app-sidenav>
+      </div>
+    </div>
+    <div class="col py-3" style="background-color: #f4f4f4">
+      <div>
+        <div class="dashboard">
+          <div class="header-dashboard">
+            <h4 class="mb-4">Payment Gateway</h4>
+          </div>
+
+          <div class="fs12" style="background-color: #fff;">
+
+            <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
+              <mat-tab label="All Payments">
+                <div style="padding: 30px 50px">
+                  <div class="all-payments-header">
+                    <div class="status-buttons">
+                      <!-- <div class="status-all">All: 0</div>
+                      <div class="status-approved">Approved list: 0</div>
+                      <div class="status-unapproved">Un Approved List: 0</div> -->
+                    </div>
+                    <div>
+                      <button (click)="addnewAll()" class="btnTyp4">Add New</button>
+                      <button (click)="deleteAllPAyments()" class="btnTyp5">Delete</button>
+                    </div>
+                  </div>
+
+                  <!-- <div *ngFor="let item of allpaymentsData" class="payment-item">
+                    <div class="payment-item-content">
+                      <div class="payment-item-logo">
+                        <img [src]="item.logo" class="payment-logo" />
+                      </div>
+                      <div class="payment-item-info">
+                        <div class="payment-title">
+                          <mat-checkbox (click)="selectItemAll(item)"></mat-checkbox>{{item.name}}
+                          <span class="payment-status">({{item.status}})</span>
+                        </div>
+                        <br>
+                        <br>
+                        <div>Email or Merchant Id: {{item.email}}</div>
+                        <br>
+                        <div>Description: {{item.description}}</div>
+                      </div>
+                      <div class="payment-item-key">
+                        <div>Key: {{item.key}}</div>
+                        <br>
+                        <div>Salt OR Access Code OR Auth Token: {{item.salt}}</div>
+                      </div>
+                    </div>
+                    <div class="payment-item-actions">
+                      <button class="btnTyp5">Un Approve</button>
+                      <button class="btnTyp4">Approve</button>
+                    </div>
+                  </div> -->
+
+                  <div class="no-records" *ngIf="allpaymentsData.length === 0">No Data Found</div>
+                </div>
+
+                <div class="container" style="padding: 30px 50px">
+                  <!-- <div class="toggle-switch">
+                      <span>Monthly</span>
+                      <label class="switch">
+                          <input type="checkbox" id="billing-toggle">
+                          <span class="slider round"></span>
+                      </label>
+                      <span>Yearly</span>
+                      <span class="save">Save 20% annually</span>
+                  </div> -->
+                  <div class="pricing-table">
+                      <div class="plan" *ngFor="let item of allpaymentsData">
+                        <ul class="m0">
+                          <li  class="m0">
+                            <mat-checkbox (click)="selectItemAll(item)"></mat-checkbox>
+
+                          </li>
+                        </ul>
+                          <div>
+                            <img [src]="item.logo" class="payment-logo" />
+                          </div>
+                          <ul>
+                              <li>Payer name: <strong>{{item?.name}}</strong></li>
+                              <li>Email or Merchant Id: <strong>{{item?.email}}</strong></li>
+                              <li>Key: <strong>{{item?.key}}</strong></li>
+                              <li>Salt: <strong>{{item?.salt}}</strong></li>
+                              <li>Status : <strong>{{item?.status}}</strong></li>
+                              <li>Description: <strong>{{item?.description}}</strong></li>
+
+                          </ul>
+                          <button class="btnTyp10">Approve</button><br>
+                          <button class="btnTyp5">Un Approve</button>
+
+                          <!-- <p class="trial">Comes with a 14-day trial</p> -->
+                      </div>
+                      <!-- <div class="plan">
+                          <h3>Business</h3>
+                          <p class="price">$12 <span>per user <br> per month</span></p>
+                          <ul>
+                              <li>Everything in the Startup plan plus:</li>
+                              <li>Unlimited storage</li>
+                              <li>Unlimited bandwidth per month</li>
+                              <li>Secret collections</li>
+                              <li>Channel-wide analytics</li>
+                              <li>Advanced user management (SCIM)</li>
+                              <li>Collection level admins</li>
+                          </ul>
+                          <button>Sign up</button>
+                          <p class="trial">Comes with a 14-day trial</p>
+                      </div>
+                      <div class="plan">
+                          <h3>Enterprise</h3>
+                          <p class="price">Custom needs.</p>
+                          <ul>
+                              <li>Everything in the Business plan plus:</li>
+                              <li>Security reviews</li>
+                              <li>Dedicated Account Executive</li>
+                              <li>White-glove onboarding & training</li>
+                              <li>Custom TOS</li>
+                              <li>Data retention policies (Coming soon)</li>
+                              <li>Audit logs (Coming soon)</li>
+                          </ul>
+                          <button>Get a demo</button>
+                          <p class="trial">Always happy to chat!</p>
+                      </div> -->
+                  </div>
+              </div>
+              </mat-tab>
+              <mat-tab label="Offline payments">
+                <div style="padding: 30px 50px">
+                  <div align="right" class="offline-actions">
+                    <button (click)="addnewOffline()" class="btnTyp4">Add New</button>
+                    <button (click)="removeSelectedItemOffline()" class="btnTyp5">Delete</button>
+                    <button (click)="approveOffline()" class="btnTyp6">Approve</button>
+                  </div>
+                  <table class="datatable">
+                    <thead>
+                      <tr>
+                        <th>Select</th>
+                        <th>Edit</th>
+                        <th>Status</th>
+                        <th>Account No</th>
+                        <th>Account Name</th>
+                        <th>Account Type</th>
+                        <th>IFSC</th>
+                        <th>Logo</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of offlineData; let i = index">
+                        <td><mat-checkbox (click)="selectItemOffline(item)"></mat-checkbox></td>
+                        <td><button class="btnTyp1" (click)="editoffline(item)">Edit</button></td>
+                        <td><span [ngClass]="item.status === 'Approved' ? 'app' : 'unapp'">{{item.status}}</span></td>
+                        <td>{{item.accountno}}</td>
+                        <td>{{item.accountname}}</td>
+                        <td>{{item.acconttype}}</td>
+                        <td>{{item.accountifsc}}</td>
+                        <td><img [src]="item.bankimage" alt="Photo1" width="100px"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="no-records" *ngIf="offlineData.length === 0">No Data Found</div>
+                </div>
+              </mat-tab>
+              <mat-tab label="Scan & Pay">
+                <div style="padding: 30px 50px">
+                  <div align="right" class="scan-actions">
+                    <button (click)="addnewscan()" class="btnTyp4">Add New</button>
+                    <button (click)="removeSelectedItemScan()" class="btnTyp5">Delete</button>
+                    <button (click)="approvescan()" class="btnTyp6">Approve</button>
+                  </div>
+                  <table class="datatable">
+                    <thead>
+                      <tr>
+                        <th>Select</th>
+                        <th>Edit</th>
+                        <th>Status</th>
+                        <th>UPI Id</th>
+                        <th>Logo</th>
+                        <th>QR Code</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of qrData; let i = index">
+                        <td><mat-checkbox (click)="selectItemScan(item)"></mat-checkbox></td>
+                        <td><button class="btnTyp1" (click)="editscan(item)">Edit</button></td>
+                        <td><span [ngClass]="item.status === 'Approved' ? 'app' : 'unapp'">{{item.status}}</span></td>
+                        <td>{{item.upiid}}</td>
+                        <td><img [src]="item.logo" alt="Photo1" width="100px"></td>
+                        <td><img [src]="item.qr" alt="Photo1" width="100px"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="no-records" *ngIf="qrData.length === 0">No Data Found</div>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+
+          </div>
+
+        </div>
+      </div>
+      <div class="footer">
+        <p class="cp-text">
+          © Copyright 2024 India Weddings. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

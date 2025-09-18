@@ -1,0 +1,79 @@
+
+
+
+<h2 mat-dialog-title>Referred Members</h2>
+<!-- <hr> -->
+<mat-dialog-content class="mat-typography">
+    
+    <div>
+        <div class="fs12 overflows">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sl No</th>
+                        <th>Name</th>
+                        <th>Customer Id</th>
+                        <th>Profile Id</th>
+                        <th>Mobile</th>
+                        <!-- <th>Gender</th> -->
+    
+                        <!-- <th>Plan </th>
+                        <th>Total Cashback Amount</th>
+                        <th>Total Travel Points</th> -->
+                        <th>User Type </th>
+    
+                        <th>Created At</th>
+                        <!-- <th>View Referred People</th> -->
+    
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of data?.referredMembers; let i = index">
+                        <td>{{i +1 }}</td>
+                        <td style="text-transform: capitalize;">{{ item.referredName || 'NA' }}
+                        </td>
+                        <td>{{item?.referredCustomerId}}</td>
+                        <td>{{ item.referredProfileId || 'NA' }}</td>
+                        <td>{{item.referredCountryCode}} {{item.referredMobileNumber}}</td>
+                        <!-- <td>{{item.gender || 'NA' }}</td> -->
+                        <!-- <td>{{item.planType || 'NA' }}</td>
+                        <td>{{item.firstLevelAmount || '0' }}</td>
+                        <td>{{item.firstTravelPoints || '0' }}</td> -->
+                        <td>{{item.referredIsPromoter === 'N' ? 'Wedding' : 'Promotor'}}</td>
+                        <td>{{getFormattedDate(item.referredCreatedAt)}}</td>
+                        <!-- <td><button (click)="viewReports(data)" class="tabbtnTyp2">View</button> -->
+                        <!-- </td> -->
+                    </tr>
+    
+    
+                </tbody>
+            </table>
+    
+    
+            <div *ngIf="data?.referredMembers?.length === 0">
+    
+                <div align="center" *ngIf="!isLoading" style="padding: 10px;
+                font-size: 13px;
+                background: #fff;
+                border: 1px solid #e8e8e8;" class="mb-2">
+                    No Details found!
+                </div>
+                <div align="center" *ngIf="isLoading" style="    padding: 15px;font-size:14px;
+                background: #fff;">
+                    <img style="width:20px" src="assets/images/rollerblu.gif" />
+                    Loading item...
+                </div>
+            </div>
+    
+            <!-- <div align="center">Please Get Paid Membership To Receive Rewards</div> -->
+    
+        </div>
+    </div>
+
+    
+</mat-dialog-content>
+<hr>
+<mat-dialog-actions align="end">
+    <button mat-button class="btnTyp2" mat-dialog-close>Close</button>
+    <!-- <button mat-button class="btnTyp1" (click)="submitSS()">Save</button> -->
+</mat-dialog-actions>

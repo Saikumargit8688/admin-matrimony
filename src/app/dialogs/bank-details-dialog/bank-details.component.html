@@ -1,0 +1,60 @@
+<div style="padding: 20px;">
+
+
+<div (click)="close()" align="right">
+    <img style="width:13px;
+    cursor: pointer;
+    position: relative;
+    bottom: 10px;" src="assets/images/close.png" />
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <!-- <th>Name</th> -->
+            <th>Customer Id</th>
+            <th>Profile Id</th>
+
+            <th>Account Holder Name</th>
+            <th>Account Number</th>
+            <th>IFSC Code</th>
+            <th>Branch Name</th>
+            <th>Created</th>
+            <th>Active</th>
+            <th *ngIf="adminStatus === 'superAdmin'">Button</th>
+
+
+
+        </tr>
+    </thead>
+    <tbody *ngIf="bankDetails?.length > 0">
+        <tr  *ngFor="let item of bankDetails; let i = index">
+            <td>{{i +1 }}</td>
+            <!-- <td style="text-transform: capitalize;">{{ item.accountHolderName || 'NA' }}</td> -->
+            <td>{{ item.customerId || 'NA' }}</td>
+            <td>{{ data.profileId || 'NA' }}</td>
+
+            <td style="text-transform: capitalize;">{{ item.accountHolderName || 'NA' }}</td>
+            <td>{{ item.accountNumber || 'NA' }}</td>
+            <td>{{ item.ifscCode || 'NA' }}</td>
+            <td>{{ item.branchName || 'NA' }}</td>
+            <td>{{ getFormattedDate(item.createdDate) || 'NA' }}</td>
+            <td>{{ item.isActive === 'N' ? 'InActive' : 'Active' || 'NA' }}</td>
+            <td *ngIf="adminStatus === 'superAdmin'"><button *ngIf="item.isActive === 'N'" class="btnTyp1" (click)="approvebankAccount(item)">Approve</button><button *ngIf="item.isActive === 'Y'" class="btnTyp1" (click)="approvedbankAccount(item)">Approved</button></td>
+            <!-- <td></td> -->
+
+
+
+        </tr>
+        
+    </tbody>
+</table>
+
+<div class="no-records" *ngIf="bankDetails?.length === 0">
+   
+
+      No Records Found!!..
+
+  </div>
+
+</div>

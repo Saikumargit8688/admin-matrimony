@@ -1,0 +1,103 @@
+
+<app-header></app-header>
+
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+    <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+      <div class="text-white stickycss">
+        <app-sidenav></app-sidenav>
+      </div>
+    </div>
+    <div class="col py-3 fs12" style="background-color: #f4f4f4">
+
+      <div class="header-dashboard pt-50">
+        <h4 class="">Coupons & Offers</h4>
+        <!-- <button class="generate-report">Generate Report</button> -->
+      </div>
+
+      <div *ngIf="adminStatus != 'User'" align="right" class="button-group">
+        <button (click)="openDialog()" class="btnTyp10 mr-10"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add New</button>
+        <button class="btnTyp4 mr-10" (click)="updateCoupenA('Y')"><span>Make Active</span></button>
+        <button class="btnTyp5" (click)="updateCoupenIA('N')"><span>Make In Active</span></button>
+
+        <!-- <button (click)="editPopup()" class="btnTyp4">Edit</button>
+        <button (click)="deletePlanById()" class="btnTyp5">Delete</button> -->
+      </div>
+      
+      <div class="card-ear" style="border-left: 5px solid #36b9cc !important">
+        <div class="card-content cursor" routerLink="/dashboard/approval">
+          <div matTooltip="Pending approvals from all categories like Photo, Education, salary slip, Id." matTooltipPosition="after">
+            <div style="
+                font-size: 15px;
+                font-weight: 500;
+                color: #36b9cc !important;
+              ">
+              Coupons
+            </div>
+
+            <span style="font-size: 20px">{{coupensList?.length || 0}}</span>
+          </div>
+          <div>
+            <!-- <img src="assets/images/member.png" class="member-img member-today" /> -->
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="mb-4" *ngIf="coupensList" style="display: grid;
+      justify-content: space-between;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+        <div *ngFor="let item of coupensList" style="background-color: #f4f4f4;">
+
+            <div class="csb-coupon-card">
+              <div [ngClass]="{
+                'csb-coupon-labelg': item?.isActive === 'Y',
+                'csb-coupon-label': item?.isActive !== 'Y'
+            }">
+            <span>{{item?.offerPercent}}% OFF</span>
+        </div>
+                <div class="csb-coupon-content">
+            <mat-checkbox style="position: absolute; right: 0px; top: 0px;" (click)="selectedCoupen(item)"></mat-checkbox>
+
+                  <!-- <span>{{item?.isActive}}</span> -->
+                    <div class="csb-coupon-header">
+                        <h2 style="text-transform: uppercase;">{{item?.voucherName}}</h2>
+                    </div>
+                    <p class="csb-discount">Save {{item?.offerPercent}}% on this coupen!</p>
+                    <p>Created Date: {{getFormattedDate(item?.createdDate)}}</p>
+                    
+                    <div align="right" (click)="updateVoucher(item)" style="    position: absolute;cursor: pointer;
+                    right: 15px;
+                    bottom: 10px;">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash-2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                    </div>
+                </div>
+            </div>
+    
+          </div>
+          
+
+          
+      </div>
+      <div align="center" *ngIf="coupensList?.length === 0" class="no-records">
+        <div *ngIf="isLoading">
+          <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                        Loading data...
+        </div>
+
+        <div  *ngIf="!isLoading">
+          No Records Found!!..
+
+        </div>
+      </div>
+      <div class="footer">
+        <p class="cp-text">
+          © Copyright 2024 India Weddings. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+

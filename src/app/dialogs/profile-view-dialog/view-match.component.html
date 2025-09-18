@@ -1,0 +1,579 @@
+<div align="center" *ngIf="isLoading" style="    padding: 15px;font-size:14px;
+                                    background: #fff;">
+  <img style="width:20px" src="assets/images/rollerblu.gif" />
+  Loading data...
+</div>
+<div *ngIf="!isLoading">
+
+
+  <h2 mat-dialog-title style="text-transform: capitalize; font-size: 20px">{{ item.firstName }}'s Profile</h2>
+  <div align="right" *ngIf="adminStatus !== 'User'">
+    <button style="margin-right: 10px" class="btnTyp5" (click)="blockapi('enable')">Un Block</button>
+    <button style="margin-right: 10px" class="btnTyp10" (click)="blockapi('disable')">Block</button>
+    <button style="margin-right: 10px" class="btnTyp5" (click)="confirmDelete()">Delete</button>
+    <!-- <button *ngIf="!isEdited" style="margin-right: 35px" class="btnTyp10" (click)="editInputs()">Edit</button> -->
+    <!-- <button *ngIf="isEdited" style="margin-right: 35px" class="btnTyp10" (click)="SaveInputs()">Save</button> -->
+
+
+  </div>
+
+
+  <mat-dialog-content class="mat-typography">
+    <div style="    display: flex;
+    flex-direction: row;">
+      <img *ngFor="let im of item?.images" style="    width: 250px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border-radius: 10px;" [src]="im?.url" alt="">
+    </div>
+
+    <!-- <div *ngIf="!isEdited">
+
+            <table class="table fs-13">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>customerId</td>
+                        <td style="color:#000; font-weight:500">{{ item.customerId || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>profileId</td>
+                        <td style="color:#000; font-weight:500">{{ item.profileId || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>firstName</td>
+                        <td style="color:#000; font-weight:500">{{ item.firstName || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>lastName</td>
+                        <td style="color:#000; font-weight:500">{{ item.lastName || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>password</td>
+                        <td style="color:#000; font-weight:500">{{ item.password || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>age</td>
+                        <td style="color:#000; font-weight:500">{{ item.age || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>height</td>
+                        <td style="color:#000; font-weight:500">{{ item.height || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>education</td>
+                        <td style="color:#000; font-weight:500">{{ item.education || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>organization</td>
+                        <td style="color:#000; font-weight:500">{{ item.organization || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>city</td>
+                        <td style="color:#000; font-weight:500">{{ item.city || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>caste</td>
+                        <td style="color:#000; font-weight:500">{{ item.caste || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>lastLogin</td>
+                        <td style="color:#000; font-weight:500">{{ item.lastLogin || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>maritalStatus</td>
+                        <td style="color:#000; font-weight:500">{{ item.maritalStatus || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>motherTongue</td>
+                        <td style="color:#000; font-weight:500">{{ item.motherTongue || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>isIdVerified</td>
+                        <td style="color:#000; font-weight:500">{{ item.isIdVerified || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>eatingHabits</td>
+                        <td style="color:#000; font-weight:500">{{ item.eatingHabits || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>drinkingHabits</td>
+                        <td style="color:#000; font-weight:500">{{ item.drinkingHabits || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>smokingHabits</td>
+                        <td style="color:#000; font-weight:500">{{ item.smokingHabits || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>religion</td>
+                        <td style="color:#000; font-weight:500">{{ item.religion || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>dosham</td>
+                        <td style="color:#000; font-weight:500">{{ item.dosham || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>occupation</td>
+                        <td style="color:#000; font-weight:500">{{ item.occupation || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>familyStatus</td>
+                        <td style="color:#000; font-weight:500">{{ item.familyStatus || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>country</td>
+                        <td style="color:#000; font-weight:500">{{ item.country || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>isPaidMember</td>
+                        <td style="color:#000; font-weight:500">{{ item.isPaidMember || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>profileFor</td>
+                        <td style="color:#000; font-weight:500">{{ item.profileFor || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>gender</td>
+                        <td style="color:#000; font-weight:500">{{ item.gender || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>family_status</td>
+                        <td style="color:#000; font-weight:500">{{ item.family_status || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>family_values</td>
+                        <td style="color:#000; font-weight:500">{{ item.family_values || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>planType</td>
+                        <td style="color:#000; font-weight:500">{{ item.planType || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>photoPrivacy</td>
+                        <td style="color:#000; font-weight:500">{{ item.photoPrivacy || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>mobileNumberVerified</td>
+                        <td style="color:#000; font-weight:500">{{ item.mobileNumberVerified || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>emailVerified</td>
+                        <td style="color:#000; font-weight:500">{{ item.emailVerified || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>paidAmount</td>
+                        <td style="color:#000; font-weight:500">{{ item.paidAmount || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>sponsorCode / Referral Code</td>
+                        <td style="color:#000; font-weight:500">{{ item.sponsorCode || item.referralId || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>callPreferences</td>
+                        <td style="color:#000; font-weight:500">{{ item.callPreferences || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>horoscopePrivacy</td>
+                        <td style="color:#000; font-weight:500">{{ item.horoscopePrivacy || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>profileVisibility</td>
+                        <td style="color:#000; font-weight:500">{{ item.profileVisibility || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>isProfileDeactivated</td>
+                        <td style="color:#000; font-weight:500">{{ item.isProfileDeactivated || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>profileDeactiveDuration</td>
+                        <td style="color:#000; font-weight:500">{{ item.profileDeactiveDuration || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>mobilePrivacy</td>
+                        <td style="color:#000; font-weight:500">{{ item.mobilePrivacy || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>profileSettings</td>
+                        <td style="color:#000; font-weight:500">{{ item.profileSettings || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>profileDeactivatedOn</td>
+                        <td style="color:#000; font-weight:500">{{ item.profileDeactivatedOn || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>shortlist</td>
+                        <td style="color:#000; font-weight:500">{{ item.shortlist || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>referralId</td>
+                        <td style="color:#000; font-weight:500">{{ item.referralId || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>status</td>
+                        <td style="color:#000; font-weight:500">{{ item.status || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>terms</td>
+                        <td style="color:#000; font-weight:500">{{ item.terms || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>familyType</td>
+                        <td style="color:#000; font-weight:500">{{ item.familyType || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>currency</td>
+                        <td style="color:#000; font-weight:500">{{ item.currency || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>employedIn</td>
+                        <td style="color:#000; font-weight:500">{{ item.employedIn || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>employmentType</td>
+                        <td style="color:#000; font-weight:500">{{ item.employmentType || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>employmentLocation</td>
+                        <td style="color:#000; font-weight:500">{{ item.employmentLocation || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>about</td>
+                        <td style="color:#000; font-weight:500">{{ item.about || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>dateOfCreation</td>
+                        <td style="color:#000; font-weight:500">{{ item.dateOfCreation || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>paymentStatus</td>
+                        <td style="color:#000; font-weight:500">{{ item.paymentStatus || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>tob</td>
+                        <td style="color:#000; font-weight:500">{{ item.tob || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>amPm</td>
+                        <td style="color:#000; font-weight:500">{{ item.amPm || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>hobbies</td>
+                        <td style="color:#000; font-weight:500">{{ item.hobbies || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>familyLocation</td>
+                        <td style="color:#000; font-weight:500">{{ item.familyLocation || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>motherOccupation</td>
+                        <td style="color:#000; font-weight:500">{{ item.motherOccupation || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>noOfBrothers</td>
+                        <td style="color:#000; font-weight:500">{{ item.noOfBrothers || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>noOfSisters</td>
+                        <td style="color:#000; font-weight:500">{{ item.noOfSisters || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>collegeInstitution</td>
+                        <td style="color:#000; font-weight:500">{{ item.collegeInstitution || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>bodyType</td>
+                        <td style="color:#000; font-weight:500">{{ item.bodyType || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>weight</td>
+                        <td style="color:#000; font-weight:500">{{ item.weight || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>aboutMyFamily</td>
+                        <td style="color:#000; font-weight:500">{{ item.aboutMyFamily || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>disability</td>
+                        <td style="color:#000; font-weight:500">{{ item.disability || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>fatherOccupation</td>
+                        <td style="color:#000; font-weight:500">{{ item.fatherOccupation || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>educationInDetail</td>
+                        <td style="color:#000; font-weight:500">{{ item.educationInDetail || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>occupationInDetail</td>
+                        <td style="color:#000; font-weight:500">{{ item.occupationInDetail || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>institution</td>
+                        <td style="color:#000; font-weight:500">{{ item.institution || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>employment</td>
+                        <td style="color:#000; font-weight:500">{{ item.employment || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>isPhotoVerified</td>
+                        <td style="color:#000; font-weight:500">{{ item.isPhotoVerified || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>state</td>
+                        <td style="color:#000; font-weight:500">{{ item.state || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>isEducationVerified</td>
+                        <td style="color:#000; font-weight:500">{{ item.isEducationVerified || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>isSalaryVerified</td>
+                        <td style="color:#000; font-weight:500">{{ item.isSalaryVerified || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>createdAt</td>
+                        <td style="color:#000; font-weight:500">{{ item.createdAt || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>emailId</td>
+                        <td style="color:#000; font-weight:500">{{ item.emailId || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>mobileNumber</td>
+                        <td style="color:#000; font-weight:500">{{ item.mobileNumber || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>star</td>
+                        <td style="color:#000; font-weight:500">{{ item.star || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>salary</td>
+                        <td style="color:#000; font-weight:500">{{ item.salary || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>countryCode</td>
+                        <td style="color:#000; font-weight:500">{{ item.countryCode || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>dob</td>
+                        <td style="color:#000; font-weight:500">{{ item.dob || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>gothram</td>
+                        <td style="color:#000; font-weight:500">{{ item.gothram || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>raasi</td>
+                        <td style="color:#000; font-weight:500">{{ item.raasi || 'NA' }}</td>
+                    </tr>
+                    <tr>
+                        <td>placeOfBirth</td>
+                        <td style="color:#000; font-weight:500">{{ item.placeOfBirth || 'NA' }}</td>
+                    </tr>
+
+                </tbody>
+                
+            </table>
+
+        </div> -->
+
+
+      
+        <table class="table table-bordered">
+          <tr *ngFor="let key of objectKeys(item)">
+            <td><strong>{{ key }}</strong></td>
+        
+            <!-- Non-editable fields -->
+            <td *ngIf="!isEditableField(key)">
+              {{ formatValue(item[key]) }}
+            </td>
+        
+            <!-- Editable fields -->
+            <td *ngIf="isEditableField(key)">
+              <!-- Not in edit mode -->
+              <span *ngIf="editField !== key">{{ formatValue(item[key]) }}</span>
+        
+              <!-- In edit mode -->
+              <ng-container *ngIf="editField === key">
+                <!-- Dropdown for raasi -->
+                <select *ngIf="key === 'raasi'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of raasiList" [value]="r.raasi">
+                    {{ r.raasi }} ({{ r.westernZodiac }})
+                  </option>
+                </select>
+        
+                <!-- Dropdown for star -->
+                <select *ngIf="key === 'star'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of starList" [value]="r.starName">
+                    {{ r.starName }}
+                  </option>
+                </select>
+        
+                <!-- Dropdown for education -->
+                <select *ngIf="key === 'education'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of educationList" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+        
+                <!-- Dropdown for countryCode -->
+                <select *ngIf="key === 'countryCode'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of countryCodes" [value]="r.dial_code">
+                    {{ r.dial_code }} ({{ r.name }})
+                  </option>
+                </select>
+                <!-- Dropdown for height -->
+                <select *ngIf="key === 'height'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of heights" [value]="r.label">
+                    {{ r.label }} ({{ r.label }})
+                  </option>
+                </select>
+
+                <!-- Dropdown for caste -->
+                <select *ngIf="key === 'caste'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of castes" [value]="r">
+                    {{ r }} 
+                  </option>
+                </select>
+
+                <!-- Dropdown for religion -->
+                <select *ngIf="key === 'religion'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of religions" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <!-- Dropdown for state -->
+                <select *ngIf="key === 'state'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of states" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <!-- Dropdown for city-->
+                <select *ngIf="key === 'city'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of cities" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <!-- Dropdown for maritalStatus-->
+                <select *ngIf="key === 'maritalStatus'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of martialStatus" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <!-- Dropdown for motherTongue-->
+                <select *ngIf="key === 'motherTongue'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of indianLanguages" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <!-- Dropdown for eatingHabits-->
+                <select *ngIf="key === 'eatingHabits'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of eatingHabits" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <!-- Dropdown for drinkingHabits-->
+                <select *ngIf="key === 'drinkingHabits'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of drinkingHabits" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <!-- Dropdown for smokingHabits-->
+                <select *ngIf="key === 'smokingHabits'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of smokingHabits" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                 <!-- Dropdown for dosham-->
+                 <select *ngIf="key === 'dosham'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of doshas" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <!-- Dropdown for familyStatus-->
+                <select *ngIf="key === 'family_values'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of familyValues" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <select *ngIf="key === 'employedIn'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of employedIn" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <select *ngIf="key === 'familyStatus'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of familyStatus" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+
+                <select *ngIf="key === 'familyType'" class="form-control" [(ngModel)]="item[key]">
+                  <option *ngFor="let r of familyType" [value]="r">
+                    {{ r }}
+                  </option>
+                </select>
+        
+                <!-- Default input for other fields -->
+                <input
+                  *ngIf="key !== 'family_values'&&key !== 'employedIn'&& key !== 'familyType'&&key !== 'familyStatus'&&key !== 'dosham'&& key !== 'eatingHabits'&& key !== 'drinkingHabits' && key !== 'smokingHabits' &&key !== 'raasi'&& key !== 'maritalStatus' && key !== 'motherTongue' && key !== 'star' && key !== 'education' && key !== 'countryCode'  && key !== 'height'&& key !== 'caste'&& key !== 'religion'&& key !== 'state'&& key !== 'city'"
+                  class="form-control"
+                  [(ngModel)]="item[key]"
+                />
+              </ng-container>
+            </td>
+        
+            <!-- Edit/Save buttons -->
+            <td>
+              <ng-container *ngIf="isEditableField(key)">
+                <button
+                  style="padding: 2px 10px; background: #4ccece; border: none; color: #fff; margin: 5px"
+                  *ngIf="editField !== key"
+                  class="btn btn-sm btn-primary"
+                  (click)="editField = key"
+                >
+                  Edit
+                </button>
+        
+                <button
+                  style="padding: 2px 7px; background: #10990c; border: none; color: #fff; margin: 5px"
+                  *ngIf="editField === key"
+                  class="btn btn-sm btn-success"
+                  (click)="save(key)"
+                >
+                  Save
+                </button>
+              </ng-container>
+            </td>
+          </tr>
+        </table>
+        
+        
+        
+
+
+
+    
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button class="btnTyp1" mat-button mat-dialog-close (click)="close()">Close</button>
+  </mat-dialog-actions>
+</div>

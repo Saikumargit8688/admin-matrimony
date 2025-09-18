@@ -1,0 +1,84 @@
+.btnTyp1{
+    padding: 5px 18px;
+    background: #69d2ec;
+    color: #fff;
+    border: 1px solid #69d2ec;
+    cursor: pointer;
+
+}
+
+
+.btnTyp2{
+    padding: 5px 18px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+div{
+    font-weight: 700
+}
+
+
+
+
+.ss-input-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    // font-family: Arial, sans-serif;
+}
+
+.ss-input-form-group {
+    margin-bottom: 16px;
+}
+
+.ss-input-form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.ss-input-required {
+    color: red;
+}
+
+.ss-input-field,
+.ss-input-textarea {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.ss-input-textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+.ss-input-date-group {
+    display: flex;
+    gap: 8px;
+}
+
+.ss-input-date-field {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 33%;
+    box-sizing: border-box;
+}
+
+.ss-input-file {
+    display: block;
+    margin-top: 8px;
+}
+
+.ss-input-file + .ss-input-file {
+    margin-top: 12px;
+}

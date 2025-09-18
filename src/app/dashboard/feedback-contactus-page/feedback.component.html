@@ -1,0 +1,133 @@
+<app-header></app-header>
+
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+    <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+      <div class="text-white stickycss">
+        <app-sidenav></app-sidenav>
+      </div>
+    </div>
+    <div class="col py-3 fs12" style="background-color: #f4f4f4">
+
+      <div class="header-dashboard pt-50" style="display: flex; flex-direction: row; justify-content: space-between;">
+        <h4 class="mb-4">Feedback</h4>
+        <div>
+          <button class="btnTyp4" style="margin-right: 10px" (click)="refreshData()"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-cw"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Refresh</button>
+          <!-- <button class="generate-report">Generate Report</button> -->
+
+        </div>
+      </div>
+      <div style="background-color: #fff;">
+
+        <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" (selectedTabChange)="onTabChange($event)">
+          <mat-tab label="Feedback">
+            <div class="settins-mar">
+              <table class="table" style="margin: 0px;">
+                <thead>
+
+                  <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Matrimony Id</th>
+                    <th>Priority</th>
+                    <th>Message</th>
+                    <th>Created At</th>
+                  </tr>
+                </thead>
+                <tbody>
+
+                  <tr *ngFor="let item of paginatedDataFeedback; let i = index">
+                    <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                    <td>{{item.name}}</td>
+                    <td>{{item.profileId}}</td>
+                    <td>{{item.priority}}</td>
+                    <td>{{item.feedback}}</td>
+                    <td>{{getFormattedDate(item.dateOfCreation)}}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div align="center" *ngIf="paginatedDataFeedback.length === 0" class="no-records">
+
+                <div *ngIf="isLoading">
+                  <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                                Loading data...
+                </div>
+
+                <div  *ngIf="!isLoading">
+                  No Records Found!!..
+
+                </div>
+              </div>
+               <!-- Pagination Controls -->
+               <div class="pagination">
+                <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+                <!-- Dynamic Pagination Buttons -->
+                <button *ngFor="let page of getPaginatedPages()" (click)="goToPage(page)"
+                  [class.active]="currentPage === page">
+                  {{ page }}
+                </button>
+                <button (click)="nextPage()" [disabled]="currentPage=== totalPages">Next</button>
+              </div>
+            </div>
+          </mat-tab>
+          <mat-tab label="Contact us">
+            <div class="settins-mar" >
+
+              <table class="table"  style="margin: 0px;">
+                <thead >
+                  <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Created At</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of paginatedDataContact; let i = index">
+                    <td>{{ (currentPageP - 1) * itemsPerPage + i + 1 }}</td>
+                    <td>{{item.name}}</td>
+                    <td>{{item.email}}</td>
+                    <td>{{item.query}}</td>
+                    <td>{{getFormattedDate(item?.dateOfCreation)}}</td>
+                    <td>{{item?.status}}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div align="center" *ngIf="paginatedDataContact.length === 0" class="no-records">
+                <div *ngIf="isLoading1">
+                  <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                                Loading data...
+                </div>
+
+                <div  *ngIf="!isLoading1">
+                  No Records Found!!..
+                </div>
+              </div>
+               <!-- Pagination Controls -->
+               <div class="pagination">
+                <button (click)="prevPageP()" [disabled]="currentPageP === 1">Previous</button>
+                <!-- Dynamic Pagination Buttons -->
+                <button *ngFor="let page of getPaginatedPagesP()" (click)="goToPageP(page)"
+                  [class.active]="currentPageP === page">
+                  {{ page }}
+                </button>
+                <button (click)="nextPageP()" [disabled]="currentPageP === totalPagesP">Next</button>
+              </div>
+
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+
+      </div>
+      <div class="footer">
+        <p class="cp-text">
+          © Copyright 2024 India Weddings. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

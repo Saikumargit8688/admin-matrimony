@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>Coupens & Offers</h2>
+<!-- <hr> -->
+<mat-dialog-content class="mat-typography">
+    <div>
+
+
+        <div style="    display: flex;
+flex-direction: row;
+align-items: baseline;
+justify-content: flex-start;">
+            <div style="width:24%;color: #000; font-size: 14px;">
+                Coupon Name* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="    width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="coupenForm.name">
+                    <!-- <textarea matInput type="text"></textarea> -->
+                </mat-form-field>
+            </div>
+        </div>
+        <div style="    display: flex;
+flex-direction: row;
+align-items: baseline;
+justify-content: flex-start;">
+            <div style="width:24%;color: #000; font-size: 14px;">
+                Offer Percentage* :
+            </div>
+            <div>
+                <mat-form-field class="w-100 resizeXS" appearance="outline" style="    width: 450px !important;">
+
+                    <input matInput type="text" [(ngModel)]="coupenForm.percent">
+                    <!-- <textarea matInput type="text" [(ngModel)]="coupenForm.content"></textarea> -->
+                </mat-form-field>
+            </div>
+        </div>
+
+
+
+
+       
+
+
+    </div>
+
+</mat-dialog-content>
+<hr>
+<mat-dialog-actions align="end">
+    <button mat-button class="btnTyp2" mat-dialog-close>Close</button>
+    <button mat-button class="btnTyp1" (click)="save()">Save</button>
+</mat-dialog-actions>

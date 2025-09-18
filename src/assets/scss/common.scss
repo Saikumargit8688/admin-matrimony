@@ -1,0 +1,173 @@
+@import './var.scss';
+
+
+.fw300 {
+    font-weight: 300;
+}
+
+.fw400 {
+    font-weight: 400;
+}
+
+.fw500 {
+    font-weight: 500;
+}
+.fw600 {
+    font-weight: 600;
+}
+
+.fw700 {
+    font-weight: 700;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+.fs-20{
+    font-size:20px
+}
+.fs-23{
+    font-size: 23px;
+}
+
+
+
+
+@media screen and (min-width:1400px) {
+    .container {
+        max-width: 1320px;
+    }
+}
+
+
+.mr-10{
+    margin-right: 10px;
+}
+
+.mr-5{
+    margin-right: 5px;
+}
+
+.mr-50{
+    margin-right: 50px;
+}
+
+.mt-10{
+    margin-top: 10px;
+
+}
+.w-10{
+    width: 10%;
+}
+.w-20{
+    width: 20%;
+}
+.w-40{
+    width: 40%;
+}
+.w-45{
+    width: 45%;
+}
+.w-50{
+    width: 50%;
+}
+.w-60{
+    width: 60%;
+}
+.w-70{
+    width: 70%;
+}
+.w-78{
+    width: 78%;
+}
+
+.w-67{
+    width:67%;
+}
+
+.w-90{
+    width: 90%;
+}
+.w-95{
+    width: 95%;
+}
+
+.w-100{
+    width: 100%;
+}
+
+
+.fs12{
+    font-size: 12px !important; 
+}
+.fs13{
+    font-size: 13px !important; 
+}
+.fs14{
+    font-size: 14px !important; 
+}
+.fs15{
+    font-size: 15px !important; 
+}
+.fs16{
+    font-size: 16px !important; 
+}
+.fs17{
+    font-size: 17px !important; 
+}
+.fs18{
+    font-size: 18px !important; 
+}
+.fs19{
+    font-size: 19px !important; 
+}
+.fs20{
+    font-size: 20px !important; 
+}
+.fs23{
+    font-size: 23px !important; 
+}
+.fs25{
+    font-size: 25px !important; 
+}
+
+.fs-13{
+    font-size: 13px !important
+}
+.cursor{
+    cursor: pointer
+}
+
+
+.fs-12{
+    font-size: 12px; 
+}
+
+
+.width400{
+    width: 450px;
+}
+.mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+    padding-top: 12px !important;
+    padding-bottom: 10px !important;
+}
+
+.mat-mdc-form-field-infix {
+    min-height: 44px !important;
+}
+
+.mat-mdc-form-field-subscript-wrapper{
+    height: 18px !important;
+}
+
+.mat-mdc-form-field-error{
+    position: relative;
+    font-size: 11px !important;
+    top: -4px !important;
+}
+
+
+// table
+

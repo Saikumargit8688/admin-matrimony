@@ -1,0 +1,56 @@
+<div style="padding: 20px;">
+<div align="center" class="fs25 mb-4 fw600">
+CREATE ADMIN USER
+
+</div>
+
+<form class="login-form" [formGroup]="createuser">
+    <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+        <input placeholder="Name" matInput formControlName="name" type="text" class="inputTyp2"  aria-label="Enter Name" />
+        <mat-error aria-hidden="true" *ngIf="!createuser.controls['name'].valid && createuser.controls['name'].touched">
+            Please enter Name.
+        </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+        <input placeholder="Email address" matInput formControlName="email" type="text" class="inputTyp2" aria-label="Enter Name" />
+        <mat-error aria-hidden="true" *ngIf="!createuser?.get('email')?.valid && createuser?.get('email')?.touched">
+            <span *ngIf="createuser?.get('email')?.hasError('required')">The email field cannot be left blank.</span>
+            <span *ngIf="createuser?.get('email')?.hasError('pattern')">Please provide a valid email address.</span>
+        </mat-error>
+    </mat-form-field>
+    <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+        <input placeholder="Password" matInput formControlName="password" type="password" class="inputTyp2" [type]="hide ? 'password' : 'text'" aria-label="Enter Name" />
+        <mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+        <mat-error aria-hidden="true" *ngIf="!createuser.controls['password'].valid && createuser.controls['password'].touched">
+            Please enter Password.
+        </mat-error>
+    </mat-form-field>
+    <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+        <input maxlength="10" placeholder="Mobile Number" matInput formControlName="mobile" type="text" class="inputTyp2"  aria-label="Enter mobile number" />
+        <mat-error aria-hidden="true" *ngIf="!createuser.controls['mobile'].valid && createuser.controls['mobile'].touched">
+            Please enter Mobile Number.
+        </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="w-100 resizeXS" appearance="outline" style="width: 450px;">
+        <mat-select formControlName="adminType" placeholder="Admin type">
+            <mat-option value="superAdmin">SuperAdmin</mat-option>
+            <mat-option value="Admin">Admin</mat-option>
+            <mat-option value="User">User</mat-option>
+
+        </mat-select>
+        <!-- <input placeholder="Name" matInput formControlName="name" type="text" class="inputTyp2"  aria-label="Enter Name" /> -->
+        <mat-error aria-hidden="true" *ngIf="!createuser.controls['adminType'].valid && createuser.controls['adminType'].touched">
+            Please select admin type.
+        </mat-error>
+    </mat-form-field>
+    
+    <!-- <a href="#" class="forgot-password">Forgot password?</a> -->
+</form>
+<div align="center">
+    <button (click)="close()" class="btnTyp2">Cancel</button>
+    <button (click)="create()" class="btnTyp1">Create user</button>
+          
+    </div>
+</div>

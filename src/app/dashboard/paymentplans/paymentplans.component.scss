@@ -1,0 +1,220 @@
+
+.card {
+    margin: 25px;
+    padding: 50px;
+    box-shadow: 5px 10px 18px #888888;
+}
+
+.all-payments-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.status-buttons {
+    display: flex;
+    flex-direction: row;
+}
+
+.status-all, .status-approved, .status-unapproved {
+    padding: 5px 40px;
+    border: 1px solid #000;
+    border-radius: 5px;
+    font-size: 12px;
+    margin: 0 15px 15px 0;
+}
+
+.status-approved {
+    border: 1px solid #4caf50;
+    background: #4caf50;
+    color: #fff;
+}
+
+.status-unapproved {
+    border: 1px solid #f6c23e;
+    background: #f6c23e;
+    color: #fff;
+}
+
+.payment-item {
+    border: 1px solid #000;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.payment-item-content {
+    display: flex;
+    padding: 20px 40px 0 40px;
+}
+
+.payment-item-logo {
+    width: 20%;
+}
+
+.payment-logo {
+    width: 150px;
+    height: 150px;
+    // margin-right: 20px;
+}
+
+.payment-item-info {
+    width: 40%;
+}
+
+.payment-title {
+    font-size: 30px;
+}
+
+.payment-status {
+    font-size: 20px;
+}
+
+.payment-item-key {
+    width: 40%;
+}
+
+.payment-item-actions {
+    display: flex;
+    margin: 10px 20px 20px 0;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+
+// new csss
+
+// .container {
+//     width: 80%;
+//     max-width: 1000px;
+//     text-align: center;
+// }
+
+.toggle-switch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.toggle-switch span {
+    margin: 0 10px;
+}
+
+.toggle-switch .save {
+    margin-left: 20px;
+    color: #888;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+    transform: translateX(14px);
+}
+
+.pricing-table {
+    display: grid;
+    justify-content: space-between;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))
+}
+
+.plan {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    // width: 30%;
+}
+
+.plan h3 {
+    color: #555;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #333;
+    font-size: 2em;
+    margin: 10px 0;
+}
+
+.price span {
+    display: block;
+    font-size: 0.5em;
+    color: #777;
+}
+
+.plan ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.plan ul li {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.button-grid {
+    background: #8a2be2;
+    color: white;
+    border: none;
+    padding: 5px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-bottom: 10px;
+
+}
+.m0{
+    margin: 0 !important;
+}
+
+button:hover {
+    background: #5a189a;
+}
+
+.trial {
+    color: #777;
+    font-size: 0.8em;
+    margin-top: 10px;
+}

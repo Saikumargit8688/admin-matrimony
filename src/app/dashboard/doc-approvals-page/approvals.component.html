@@ -1,0 +1,360 @@
+<app-header></app-header>
+
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+    <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+      <div class="text-white stickycss">
+        <app-sidenav></app-sidenav>
+      </div>
+    </div>
+    <div class="col py-3" style="background-color: #f4f4f4">
+      <div>
+        <div class="dashboard pt-50">
+          <div class="header-dashboard">
+            <h4 class="mb-4">Approvals</h4>
+
+            <div style="display: flex; align-items: flex-start;">
+              <div align="right" class="mb-2 mr-10">
+                <label for="statusFilter" class="mr-10">Status: </label>
+                <select [(ngModel)]="approvalFilter" style="padding: 5px;border-radius: 5px;" id="statusFilter"
+                  (change)="onChangeFilter($event)">
+                  <option value="all">All</option>
+                  <option value="A">Approved (A)</option>
+                  <option value="N">Pending (N)</option>
+                </select>
+              </div>
+              <button class="btnTyp4" (click)="approvalsAPI()"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+                  height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" class="lucide lucide-rotate-cw">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg> Refresh</button>
+            </div>
+
+
+
+          </div>
+          <div class="card-ear" style="border-left: 5px solid #f6c23e !important">
+            <div class="card-content cursor" routerLink="/dashboard/approval">
+              <div matTooltip="Pending approvals from all categories like Photo, Education, salary slip, Id."
+                matTooltipPosition="after">
+                <div style="
+                    font-size: 15px;
+                    font-weight: 500;
+                    color: #f6c23e !important;
+                  ">
+                  Pending approvals
+                </div>
+
+                <span style="font-size: 20px">{{approvalsCount?.totalApprovals || 0}}</span>
+              </div>
+              <div>
+                <!-- <img src="assets/images/member.png" class="member-img member-today" /> -->
+              </div>
+            </div>
+          </div>
+          <div style="background-color: #fff;" class="fs12">
+            <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" (selectedTabChange)="onTabChange($event)">
+              <mat-tab label="Images">
+                <div align="center" style="padding: 10px 10px;">
+                  <table class="table" style="margin: 0px !important">
+                    <thead>
+                      <tr>
+                        <th>SI No</th>
+                        <th>Name</th>
+                        <th>Profile Id</th>
+                        <th>Email</th>
+                        <th>Uploaded On</th>
+                        <th>Status</th>
+                        <th>File</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of paginatedData; let i = index">
+                        <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+
+                        <td>{{item.name}}</td>
+                        <td>{{item.profile_id}}</td>
+                        <td>{{item.email}}</td>
+                        <td>{{getFormattedDate(item.date)}}</td>
+                        <td [ngClass]="{
+                            'status-rejected': item?.status === 'R',
+                            'status-approved': item?.status === 'A',
+                            'status-pending': item?.status !== 'R' && item?.status !== 'A'
+                          }">
+                          {{ item.status === 'R' && item?.url === null ? 'Image Deleted' : item.status === 'R' ? 'Rejected' : item?.status === 'A' ? 'Approved' : 'Pending' }}
+                        </td>
+                        <td><button class="btnTyp1" *ngIf="item?.status !== 'R'"
+                            (click)="view(item, 'Photo')">View</button>
+                          <div *ngIf="item?.status === 'R'">
+                            {{item?.message}}
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="datatable-footer" *ngIf="paginatedData?.length >= 1">
+                    <div class="datatable-info">
+                      Showing {{(currentPage - 1) * itemsPerPage}} to {{startIndex + itemsPerPage}} of {{
+                      approvalsData?.images?.length }} entries
+                    </div>
+                  </div>
+                  <div class="no-records" *ngIf="paginatedData?.length === 0">No Data Found</div>
+                  <!-- Pagination Controls -->
+                  <div class="pagination">
+                    <div class="mr-10">
+                      Items Per Page:
+                      <select [(ngModel)]="itemsPerPage" style="padding: 5px;border-radius: 5px;" id="statusFilter"
+                        (change)="onChangeFilterPP($event)">
+                        <option value=10>10</option>
+                        <option value=25>25</option>
+                        <option value=50>50</option>
+                      </select>
+                    </div>
+                    <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+
+
+                    <!-- Dynamic Pagination Buttons -->
+                    <button *ngFor="let page of getPaginatedPages()" (click)="goToPage(page)"
+                      [class.active]="currentPage === page">
+                      {{ page }}
+                    </button>
+
+
+
+                    <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab label="Education">
+                <div align="center" style="padding: 10px 10px;">
+                  <table class="table" style="margin: 0px !important;">
+                    <thead>
+                      <tr>
+                        <th>SI No</th>
+                        <th>Name</th>
+                        <th>Profile Id</th>
+                        <th>Email</th>
+                        <th>Uploaded On</th>
+                        <th>Status</th>
+                        <th>File</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of paginatedDataP; let i = index">
+                        <td>{{ (currentPageP - 1) * itemsPerPage + i + 1 }}</td>
+
+                        <td>{{item.name}}</td>
+                        <td>{{item.profile_id}}</td>
+                        <td>{{item.email}}</td>
+                        <td>{{getFormattedDate(item.date)}}</td>
+                        <td [ngClass]="{
+  'status-rejected': item?.status === 'R',
+  'status-approved': item?.status === 'A',
+  'status-pending': item?.status !== 'R' && item?.status !== 'A'
+}">
+                          {{ item.status === 'R' && item?.url === null ? 'Image Deleted' :item.status === 'R' ? 'Rejected' : item?.status === 'A' ? 'Approved' : 'Pending' }}
+                        </td>
+                        <td><button class="btnTyp1" *ngIf="item?.status !== 'R'"
+                            (click)="view(item, 'Education')">View</button>
+                          <div *ngIf="item?.status === 'R'">
+                            {{item?.message}}
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="no-records" *ngIf="paginatedDataP?.length === 0">No Data Found</div>
+                  <!-- Pagination Controls -->
+                  <div class="pagination">
+                    <div class="mr-10">
+                      Items Per Page:
+                      <select [(ngModel)]="itemsPerPageP" style="padding: 5px;border-radius: 5px;" id="statusFilter"
+                        (change)="onChangeFilterP($event)">
+                        <option value=10>10</option>
+                        <option value=25>25</option>
+                        <option value=50>50</option>
+                      </select>
+                    </div>
+                    <button (click)="prevPageP()" [disabled]="currentPageP === 1">Previous</button>
+
+
+
+                    <!-- Dynamic Pagination Buttons -->
+                    <button *ngFor="let page of getPaginatedPagesP()" (click)="goToPageP(page)"
+                      [class.active]="currentPageP === page">
+                      {{ page }}
+                    </button>
+
+
+
+                    <button (click)="nextPageP()" [disabled]="currentPageP === totalPagesP">Next</button>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab label="Govt Id">
+                <div align="center" style="padding: 10px 10px; ">
+                  <table class="table" style="margin: 0px !important;">
+                    <thead>
+                      <tr>
+                        <th>SI No</th>
+                        <th>Name</th>
+                        <th>Profile Id</th>
+                        <th>Email</th>
+                        <th>Uploaded On</th>
+                        <th>Status</th>
+                        <th>File</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of paginatedDataG; let i = index">
+                        <td>{{ (currentPageG - 1) * itemsPerPage + i + 1 }}</td>
+
+                        <td>{{item.name}}</td>
+                        <td>{{item.profile_id}}</td>
+                        <td>{{item.email}}</td>
+                        <td>{{getFormattedDate(item.date)}}</td>
+                        <td [ngClass]="{
+  'status-rejected': item?.status === 'R',
+  'status-approved': item?.status === 'A',
+  'status-pending': item?.status !== 'R' && item?.status !== 'A'
+}">
+                          {{ item.status === 'R' && item?.url === null ? 'Image Deleted' :item.status === 'R' ? 'Rejected' : item?.status === 'A' ? 'Approved' : 'Pending' }}
+                        </td>
+                        <td><button class="btnTyp1" *ngIf="item?.status !== 'R'"
+                            (click)="view(item, 'Id')">View</button>
+                          <div *ngIf="item?.status === 'R'">
+                            {{item?.message}}
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="no-records" *ngIf="paginatedDataS?.length === 0">No Data Found</div>
+
+                  <!-- Pagination Controls -->
+                  <div class="pagination">
+                    <div class="mr-10">
+                      Items Per Page:
+                      <select [(ngModel)]="itemsPerPageG" style="padding: 5px;border-radius: 5px;" id="statusFilter"
+                        (change)="onChangeFilterG($event)">
+                        <option value=10>10</option>
+                        <option value=25>25</option>
+                        <option value=50>50</option>
+                      </select>
+                    </div>
+                    <button (click)="prevPageG()" [disabled]="currentPageG=== 1">Previous</button>
+
+                    <!-- Dynamic Pagination Buttons -->
+                    <button *ngFor="let page of getPaginatedPagesG()" (click)="goToPageG(page)"
+                      [class.active]="currentPageG === page">
+                      {{ page }}
+                    </button>
+
+                    <button (click)="nextPageG()" [disabled]="currentPageG=== totalPagesG">Next</button>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab label="Salary">
+                <div align="center" style="padding: 10px 10px; ">
+                  <table class="table" style="margin: 0px !important;">
+                    <thead>
+                      <tr>
+                        <th>SI No</th>
+                        <th>Name</th>
+                        <th>Profile Id</th>
+                        <th>Email</th>
+                        <th>Uploaded On</th>
+                        <th>Status</th>
+                        <th>File / Message</th>
+                        <!-- <th>Download / View</th> -->
+                        <!-- <th *ngIf="adminStatus != 'user'">Action</th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of paginatedDataS; let i = index">
+                        <td>{{ (currentPageS - 1) * itemsPerPage + i + 1 }}</td>
+
+                        <td>{{item.name || 'NA'}}</td>
+                        <td>{{item.profile_id}}</td>
+                        <td>{{item.email}}</td>
+                        <td>{{getFormattedDate(item.date)}}</td>
+                        <td [ngClass]="{
+  'status-rejected': item?.status === 'R',
+  'status-approved': item?.status === 'A',
+  'status-pending': item?.status !== 'R' && item?.status !== 'A'
+}">
+                          {{ item.status === 'R' && item?.url === null ? 'Image Deleted' :item.status === 'R' ? 'Rejected' : item?.status === 'A' ? 'Approved' : 'Pending' }}
+                        </td>
+                        <!-- <td><img [src]="item.image" alt="Photo1" width="100px"></td> -->
+                        <td><button class="btnTyp1" *ngIf="item?.status !== 'R'"
+                            (click)="view(item, 'Salary')">View</button>
+                          <div *ngIf="item?.status === 'R'">
+                            {{item?.message}}
+                          </div>
+                        </td>
+                        <!-- <td *ngIf="adminStatus != 'user'"><button [ngClass]="item.status !== 'Y' ? 'btnTyp1' : 'btnTyp3'"
+                            (click)="approvalsActionAPI(item)">{{item.status !== 'Y' ? 'Approve' :
+                            'Approved'}}</button></td> -->
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="no-records" *ngIf="paginatedDataS?.length === 0">No Data Found</div>
+
+                  <!-- Pagination Controls -->
+                  <div class="pagination">
+                    <div class="mr-10">
+                      Items Per Page:
+                      <select [(ngModel)]="itemsPerPageS" style="padding: 5px;border-radius: 5px;" id="statusFilter"
+                        (change)="onChangeFilterS($event)">
+                        <option value=10>10</option>
+                        <option value=25>25</option>
+                        <option value=50>50</option>
+                      </select>
+                    </div>
+                    <button (click)="prevPageS()" [disabled]="currentPageS === 1">Previous</button>
+
+
+                    <!-- Dynamic Pagination Buttons -->
+                    <button *ngFor="let page of getPaginatedPagesS()" (click)="goToPageS(page)"
+                      [class.active]="currentPageS === page">
+                      {{ page }}
+                    </button>
+
+                    <button (click)="nextPageS()" [disabled]="currentPageS === totalPagesS">Next</button>
+                  </div>
+                </div>
+              </mat-tab>
+
+            </mat-tab-group>
+
+
+            <!-- </div> -->
+            <!-- </mat-card> -->
+          </div>
+
+        </div>
+      </div>
+      <div class="footer">
+        <p class="cp-text">
+          © Copyright 2024 India Weddings. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="maskPageLoader" class="maskLoader">
+  <div>
+    <div style="    margin-bottom: 15px;
+      font-size: 18px;">
+      {{statusText}}
+      <br>
+    </div>
+    <mat-progress-bar style="width: 300px !important" mode="indeterminate"></mat-progress-bar>
+  </div>
+</div>

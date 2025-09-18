@@ -1,0 +1,45 @@
+// table {
+//     width: 100%;
+//     border-collapse: collapse;
+// }
+// th, td {
+//     border: 1px solid #ddd;
+//     padding: 8px;
+//     text-align: left;
+//     font-size: 12px;
+// }
+// th {
+//     background-color: #8c8c8c;
+//     padding: 15px 20px;
+//     color: #fff;
+//     font-weight: 500;
+// }
+// tr:nth-child(even) {
+//     background-color: #f9f9f9;
+// }
+
+.bg-lightblue {
+    background-color: #e0e8f2;
+}
+
+.bg-gray {
+    background: #f4f4f4;
+}
+
+.status-rejected {
+    background-color: #ff8f8f;
+    color: #000; /* Optional for better contrast */
+    border-radius: 0;
+  }
+  
+  .status-approved {
+    border-radius: 0;
+    background-color: #52fe52;
+    color: #000; /* Optional for better contrast */
+  }
+  
+  .status-pending {
+    border-radius: 0;
+    background-color: #ffc55a;
+    color: #000; /* Optional for better contrast */
+  }

@@ -1,0 +1,19 @@
+<!-- <h2 mat-dialog-title>Session Expiring</h2>
+      You have been inactive. Do you want to stay signed in?
+      <button mat-raised-button color="primary" (click)="stay()">Stay</button>
+      <button mat-raised-button color="warn" (click)="leave()">Leave</button> -->
+
+
+
+      <div class="session-warning-dialog">
+  <h2 mat-dialog-title>Session Expiring</h2>
+
+  <div mat-dialog-content class="message">
+    You have been inactive. Do you want to stay signed in?
+  </div>
+
+  <div mat-dialog-actions class="actions">
+    <button mat-raised-button color="primary" (click)="stay()">Stay</button>
+    <button mat-raised-button color="warn" (click)="leave()">Leave</button>
+  </div>
+</div>

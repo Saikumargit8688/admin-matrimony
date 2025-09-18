@@ -1,0 +1,46 @@
+<div class="container">
+    <div class="login-div">
+        <div class="left">
+            <div class="logo">
+                <img src="https://indiaweddingsui.blr1.cdn.digitaloceanspaces.com/India_weddings-Logo-removebg-preview.png" alt="The Lotus Team Logo">
+                <!-- <h1>India weddings</h1> -->
+            </div>
+            <form class="login-form" [formGroup]="loginForm">
+                <div class="fw500 fs20 mb-4" for="username">Please login to your account</div>
+                <mat-form-field class="resizeXS" appearance="outline" style="width: 450px;">
+                    <input placeholder="Phone number or email address" matInput formControlName="email" type="text"
+                        class="inputTyp2" aria-label="Enter Name" />
+                    <mat-error aria-hidden="true"
+                        *ngIf="!loginForm?.get('email')?.valid && loginForm?.get('email')?.touched">
+                        <span *ngIf="loginForm?.get('email')?.hasError('required')">The email field cannot be left
+                            blank.</span>
+                        <span *ngIf="loginForm?.get('email')?.hasError('pattern')">Please provide a valid email
+                            address.</span>
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field class="resizeXS" appearance="outline" style="width: 450px;">
+                    <input placeholder="Password" matInput formControlName="password" type="password" class="inputTyp2"
+                        [type]="hide ? 'password' : 'text'" aria-label="Enter Name" />
+                    <mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    <mat-error aria-hidden="true"
+                        *ngIf="!loginForm.controls['password'].valid && loginForm.controls['password'].touched">
+                        Please enter your Password.
+                    </mat-error>
+                </mat-form-field>
+                <div>
+                    <div class="mb-2" align="center">
+                        <re-captcha (resolved)="resolved($event)"
+                            [siteKey]="siteKey"></re-captcha>
+                        <div *ngIf="captchaRequired" style="    text-align: center;
+                        font-size: 12px;
+                        color: red;">Captcha is required.</div>
+                    </div>
+
+                </div>
+                <div  style="    text-align: center; font-size:13px;
+    margin-bottom: 10px; cursor: pointer;" (click)="forgetPassword()">Forgot Password?</div>
+                <button (click)="login()" type="submit">Log in</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+.session-warning-dialog {
+  min-width: 350px;
+  text-align: center;
+  padding: 10px;
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #3f51b5; // Material primary blue
+    margin-bottom: 10px;
+  }
+
+  .message {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #555;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    button {
+      min-width: 90px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+  }
+}

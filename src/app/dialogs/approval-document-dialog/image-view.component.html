@@ -1,0 +1,41 @@
+<div style="    overflow-y: scroll;
+    height: 400px;">
+    <!-- <img style="width:380px" [src]="data?.selectedProfile?.url" alt="Images">
+    <div align="center" *ngIf="data?.selectedProfile?.url">Image format not supported</div> -->
+
+    <img
+    *ngIf="!imageError"
+    style="width:380px"
+    [src]="data?.selectedProfile?.url"
+    alt="Image"
+    (error)="onImageError()"
+  />
+  <div *ngIf="imageError" style="    padding: 50px 20px;
+  text-align: center;
+  color: #a2a2a2;
+  font-weight: 400;">Image format not supported</div>
+</div>
+<div *ngIf="adminStatus !== 'User'" style="display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin: 10px;
+        justify-content: center;" align="center">
+    <button (click)="close()"
+        style="padding: 5px 25px; border: 1px solid #000; border-radius: 5px; background-color: #fff; color :#000; margin-right: 10px">Close</button>
+    <button *ngIf="data?.selectedProfile?.status !== 'A'" (click)="reject()"
+        style="padding: 5px 25px; border: none; border-radius: 5px; background-color: red; color :#fff; margin-right: 10px">Reject</button>
+    <button *ngIf="data?.selectedProfile?.status !== 'A'" (click)="accept()"
+        style="padding: 5px 25px; border: none; border-radius: 5px; background-color: green; color: #fff">Accept</button>
+
+</div>
+
+<div *ngIf="adminStatus === 'User'" style="display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin: 10px;
+        justify-content: center;" align="center">
+    <button (click)="close()"
+        style="padding: 5px 25px; border: 1px solid #000; border-radius: 5px; background-color: #fff; color :#000; margin-right: 10px">Close</button>
+    
+
+</div>

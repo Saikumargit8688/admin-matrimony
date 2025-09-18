@@ -1,0 +1,148 @@
+<app-header></app-header>
+
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+    <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+      <div class="text-white stickycss">
+        <app-sidenav></app-sidenav>
+      </div>
+    </div>
+    <div class="col py-3" style="background-color: #f4f4f4">
+      <div>
+        <div class="dashboard pt-50">
+          <div class="header-dashboard">
+            <h4 class="mb-4">Membership plans</h4>
+            <!-- <button class="generate-report">Generate Report</button> -->
+          </div>
+          <div *ngIf="adminStatus != 'user'" class="button-group">
+            <button  *ngIf="plansList?.length !== 12" (click)="openDialog()" class="btnTyp10"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add New</button>
+            <button *ngIf="adminStatus === 'superAdmin'"  (click)="editPopup()" class="btnTyp4"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg> Edit</button>
+            <!-- <button *ngIf="adminStatus === 'superAdmin'" (click)="deletePlanById()" class="btnTyp5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash-2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg> Delete</button> -->
+          </div>
+          <div class="card-ear" style="border-left: 5px solid #4caf50 !important">
+            <div class="card-content cursor" routerLink="/dashboard/approval">
+              <div>
+                <div style="
+                    font-size: 15px;
+                    font-weight: 500;
+                    color: #4caf50 !important;
+                  ">
+                  Membership Plans
+                </div>
+
+                <span style="font-size: 20px">{{plansList?.length || 0}}</span>
+              </div>
+              <div>
+                <!-- <img src="assets/images/member.png" class="member-img member-today" /> -->
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <!-- <mat-card class="card-style"> -->
+            <div style="background-color: #fff;" class="fs12">
+              <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
+                <mat-tab label="Membership plans" >
+                  <div style="padding: 30px 40px">
+
+             
+
+              <!-- <div *ngFor="let item of plansList" class="plan-card">
+                <div class="plan-header">
+                  <div><mat-checkbox (click)="selectPlan(item)"><span
+                        class="plan-title">{{item.plan}}</span></mat-checkbox></div>
+                  <div *ngIf="item.status === 'APPROVED'" class="status-approved">{{item.status}}</div>
+                  <div *ngIf="item.status === 'UNAPPROVED'" class="status-unapproved">{{item.status}}</div>
+                </div>
+                <br>
+
+                <div class="plan-details">
+                  <div>
+                    <img class="plan-image" [src]="item.image" />
+                  </div>
+                  <div class="plan-info">
+                    <div>Plan Amount Type: {{item.amountType}}</div>
+                    <div>Plan Amount: {{item.amount}}</div>
+                    <div>Profile: {{item.profile}}</div>
+                    <div>Chat: {{item.chat}}</div>
+                    <div>Plan Offers: {{item.offers}}.</div>
+                  </div>
+                  <div class="plan-info">
+                    <div>Category Name: {{item.categoryName}}</div>
+                    <div>Plan Duration: {{item.duration}}</div>
+                    <div>Plan Contacts: {{item.contacts}}</div>
+                    <div>Plan Message: {{item.message}}</div>
+                    <div>Created On: {{item.createdOn}}</div>
+                  </div>
+                </div> -->
+
+                <div class="pricing-table">
+                  <div class="plan" *ngFor="let item of plansList">
+                    <ul [ngClass]="item?.isActive === 'Y' ? 'active-plan' : 'back-color'">
+                      <li  class="m0">
+                        <!-- <mat-checkbox (click)="selectPlan(item)">{{item.planName}} - {{item?.duration}} Months - {{ item?.status === 'Y' ? 'Active' : 'In Active' }}</mat-checkbox> -->
+  
+                        <mat-checkbox 
+    (click)="selectPlan(item)" >
+    {{ item.planName }} - {{ item?.duration }} Months - {{ item?.isActive === 'Y' ? 'Active' : 'In Active' }}
+  </mat-checkbox>
+                      </li>
+                    </ul>
+                      <!-- <div>
+                        <img class="plan-image" [src]="item.image" />
+                      </div> -->
+                      <ul>
+                        <!-- <li>Plan id: <strong>{{item?.planid}}</strong></li> -->
+                          <li>Plan name: <strong>{{item?.planName}}</strong></li>
+                          <li>Plan type: <strong>{{item?.duration}} Months</strong></li>
+                          <li>Plan amount: <strong><img src="assets/images/indian-rupee.svg" width="11" alt="indian rupee symbol"> {{item?.priceDetails?.price}}</strong></li>
+                          <li>Plan discount: <strong>{{item?.discountPercent}} %</strong></li>
+                          <li>Plan dicount amount : <strong><img src="assets/images/indian-rupee.svg" width="11" alt="indian rupee symbol"> {{item?.priceDetails?.discount}}</strong></li>
+                          <li>Plan End date : <strong>{{item?.endDate}}</strong></li>
+  
+                          <!-- <li>Catrgory name: <strong>{{item?.categoryName}}</strong></li>
+                          <li>Plan Duration: <strong>{{item?.duration}}</strong></li>
+                          <li>Plan contacts: <strong>{{item?.contacts}}</strong></li>
+                          <li>Plan message: <strong>{{item?.message}}</strong></li> -->
+                          <!-- <li>Created on: <strong>{{item?.createdOn}}</strong></li> -->
+                          <!-- <li>Status: <strong [ngClass]="item?.status === 'APPROVED' ? 'app-st' : 'unapp-st'">{{item?.status}}</strong></li> -->
+  
+  
+                      </ul>
+                      <!-- <button class="btnTyp5" style="margin-right: 10px;">Un Approve</button>
+  
+                      <button class="btnTyp10">Approve</button> -->
+  
+                      <!-- <p class="trial">Comes with a 14-day trial</p> -->
+                  </div>
+              </div>
+              
+              <div class="no-records" *ngIf="plansList.length === 0">
+                <div *ngIf="isLoading">
+                  <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                                Loading data...
+                </div>
+
+                <div  *ngIf="!isLoading">
+                  No Records Found!!..
+
+                </div>
+              </div>
+            </div>
+
+              </mat-tab>
+              </mat-tab-group>
+            </div>
+            <!-- </mat-card> -->
+          </div>
+
+        </div>
+      </div>
+      <div class="footer">
+        <p class="cp-text">
+          © Copyright 2024 India Weddings. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

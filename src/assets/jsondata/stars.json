@@ -1,0 +1,122 @@
+[
+    {
+        "starName": "Hamal",
+        "constellation": "Aries",
+        "description": "The brightest star in Aries, often associated with leadership and determination."
+    },
+    {
+        "starName": "Sheratan",
+        "constellation": "Aries",
+        "description": "A star in Aries, symbolizing boldness and aggressive behavior."
+    },
+    {
+        "starName": "Aldebaran",
+        "constellation": "Taurus",
+        "description": "The 'Eye of the Bull,' a bright star associated with wealth and integrity."
+    },
+    {
+        "starName": "Alcyone",
+        "constellation": "Taurus",
+        "description": "The brightest star in the Pleiades cluster, linked to mystical insights."
+    },
+    {
+        "starName": "Castor",
+        "constellation": "Gemini",
+        "description": "One of the twin stars in Gemini, symbolizing intellect and communication."
+    },
+    {
+        "starName": "Pollux",
+        "constellation": "Gemini",
+        "description": "The other twin in Gemini, representing strength and adaptability."
+    },
+    {
+        "starName": "Acubens",
+        "constellation": "Cancer",
+        "description": "A star in Cancer, known for resourcefulness and determination."
+    },
+    {
+        "starName": "Tarf",
+        "constellation": "Cancer",
+        "description": "A star in Cancer, associated with nurturing and protective qualities."
+    },
+    {
+        "starName": "Regulus",
+        "constellation": "Leo",
+        "description": "The 'Heart of the Lion,' representing royalty and leadership."
+    },
+    {
+        "starName": "Denebola",
+        "constellation": "Leo",
+        "description": "A star in Leo, known for independence and a unique perspective."
+    },
+    {
+        "starName": "Spica",
+        "constellation": "Virgo",
+        "description": "The brightest star in Virgo, symbolizing wealth and success."
+    },
+    {
+        "starName": "Vindemiatrix",
+        "constellation": "Virgo",
+        "description": "A star in Virgo, associated with intellectual achievement."
+    },
+    {
+        "starName": "Zubenelgenubi",
+        "constellation": "Libra",
+        "description": "A star in Libra, representing balance and fairness."
+    },
+    {
+        "starName": "Zubeneschamali",
+        "constellation": "Libra",
+        "description": "A star in Libra, linked to luck and justice."
+    },
+    {
+        "starName": "Antares",
+        "constellation": "Scorpio",
+        "description": "The 'Heart of the Scorpion,' associated with passion and power."
+    },
+    {
+        "starName": "Shaula",
+        "constellation": "Scorpio",
+        "description": "A star in Scorpio, symbolizing ambition and drive."
+    },
+    {
+        "starName": "Kaus Australis",
+        "constellation": "Sagittarius",
+        "description": "A star in Sagittarius, signifying exploration and knowledge."
+    },
+    {
+        "starName": "Nunki",
+        "constellation": "Sagittarius",
+        "description": "A star in Sagittarius, representing truth-seeking and an adventurous spirit."
+    },
+    {
+        "starName": "Dabih",
+        "constellation": "Capricorn",
+        "description": "A star in Capricorn, associated with practicality and diligence."
+    },
+    {
+        "starName": "Algedi",
+        "constellation": "Capricorn",
+        "description": "A star in Capricorn, symbolizing wisdom and stability."
+    },
+    {
+        "starName": "Sadalsuud",
+        "constellation": "Aquarius",
+        "description": "Known as the 'Luckiest of the Lucky,' symbolizing good fortune and innovation."
+    },
+    {
+        "starName": "Sadalmelik",
+        "constellation": "Aquarius",
+        "description": "A star in Aquarius, representing humanitarian efforts and progressive thinking."
+    },
+    {
+        "starName": "Fomalhaut",
+        "constellation": "Piscis Austrinus",
+        "description": "The 'Fish's Mouth' star, linked to spirituality and mysticism."
+    },
+    {
+        "starName": "Alpherg",
+        "constellation": "Pisces",
+        "description": "A star in Pisces, representing compassion and sensitivity."
+    }
+]

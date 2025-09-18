@@ -1,0 +1,39 @@
+<div style="padding: 20px;">
+
+
+    <div (click)="close()" align="right">
+        <img style="width:13px;
+        cursor: pointer;
+        position: relative;
+        bottom: 10px;" src="assets/images/close.png" />
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <!-- <th>Sl No</th> -->
+                <th>Name</th>
+                <th>Profile Id</th>
+                <th>Payment Id</th>
+                <th>Amount Paid</th>
+                <th>Payment Date</th>
+                <th>Plan Name</th>
+                <th>Plan Expires On</th>
+                <th>Payment Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <!-- <td>{{i +1 }}</td> -->
+                <td style="text-transform: capitalize;">{{ data.firstName || 'NA' }}</td>
+                <td>{{ data.profileId || 'NA' }}</td>
+                <td>{{ data.paymentId || 'NA' }}</td>
+                <td><img src="assets/images/indian-rupee.svg" width="12" alt="indian rupee symbol"> {{ data.paidAmount || '0' }}</td>
+                <td>{{ getFormattedDate(data.planStartDate) || 'NA' }}</td>
+                <td>{{ data.planType || 'NA' }}</td>
+                <td>{{ getFormattedDate(data.planExpiresOn) || 'NA' }}</td>
+                <td>{{ data.paymentStatus || 'NA' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>

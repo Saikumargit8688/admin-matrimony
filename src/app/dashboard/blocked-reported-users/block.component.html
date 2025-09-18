@@ -1,0 +1,245 @@
+<app-header></app-header>
+<div class="container-fluid">
+    <div class="row flex-nowrap">
+        <div class="col-auto col-md-3 col-xl-2 px-0 bg-white" style="border-right: 1px solid #000">
+            <div class="text-white stickycss">
+                <app-sidenav></app-sidenav>
+            </div>
+        </div>
+        <div class="col py-3" style="background-color: #f4f4f4">
+            <div style="margin-top: 50px;">
+                <h5 class="card-title-tab fs20">Blocked & Reported Users</h5>
+
+
+                <div align="right">
+                    <button class="btnTyp4" (click)="refreshAPI()"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+                            height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-cw">
+                            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                            <path d="M21 3v5h-5" />
+                        </svg> Refresh</button>
+
+                </div>
+                <div class="fs12">
+                    <div class="datatable-container" style="
+          display: flex;
+          flex-direction: column;
+        ">
+
+
+
+                        <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start"
+                            (selectedTabChange)="onTabChange($event)">
+                            <mat-tab label="Reported Users">
+                                <div class="datatable-header">
+                                    <!-- <h5 class="card-title-tab">Reported Users</h5> -->
+
+
+                                </div>
+                                <div class="">
+                                    <div class="re-w80">
+
+                                        <div class="fs12 overflows">
+                                            <table class="table" style="margin:0px;">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sl No</th>
+                                                        <th>Customer Id</th>
+                                                        <th>Profile Id</th>
+                                                        <th>Reason</th>
+                                                        <th>Date</th>
+                                                        <!-- <th *ngIf="adminStatus != 'User'">Soft Delete</th> -->
+                                                        <th *ngIf="adminStatus != 'User'">Delete</th>
+
+                                                        <th *ngIf="adminStatus != 'User'">View</th>
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody *ngIf="paginatedData?.length >= 1">
+                                                    <tr *ngFor="let data of paginatedData; let i = index">
+                                                        <td>{{i +1 }}</td>
+                                                        <td style="text-transform: capitalize;">{{ data.customerId ||
+                                                            'NA' }}
+                                                        </td>
+                                                        <td>{{ data.profileId || 'NA' }}</td>
+                                                        <td>{{data.reportedReason}}</td>
+                                                        <td>{{getFormattedDate(data.reportedAt) || 'NA' }}</td>
+                                                        <!-- <td *ngIf="adminStatus != 'User'">
+                                                            <span (click)="getCustomerAPIUsingProfile(data, 'soft')"
+                                                                style="cursor: pointer;">
+
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                                                    height="24" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="#ff0000" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-trash-2">
+                                                                    <path d="M3 6h18" />
+                                                                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                                                                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                                                                    <line x1="10" x2="10" y1="11" y2="17" />
+                                                                    <line x1="14" x2="14" y1="11" y2="17" />
+                                                                </svg>
+                                                            </span>
+
+                                                        </td> -->
+
+                                                        <td *ngIf="adminStatus != 'User'">
+                                                            <!-- <button class="btnTyp5"
+                                                                (click)="deleteprofile(data)">Delete</button> -->
+                                                            <span (click)="getCustomerAPIUsingProfile(data, 'hard')"
+                                                                style="cursor: pointer;">
+
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                                                    height="24" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="#ff0000" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-trash-2">
+                                                                    <path d="M3 6h18" />
+                                                                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                                                                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                                                                    <line x1="10" x2="10" y1="11" y2="17" />
+                                                                    <line x1="14" x2="14" y1="11" y2="17" />
+                                                                </svg>
+                                                            </span>
+
+                                                        </td>
+                                                        <td *ngIf="adminStatus != 'User'"><button class="btnTyp1"
+                                                                (click)="openprofile(data)">View</button></td>
+                                                    </tr>
+
+
+                                                </tbody>
+                                            </table>
+                                            <div *ngIf="paginatedData?.length === 0">
+
+                                                <div align="center" *ngIf="!isLoading" class="no-records">
+                                                    No Details found!
+                                                </div>
+                                                <div align="center" *ngIf="isLoading" style="    padding: 15px;font-size:14px;
+                                                background: #fff;">
+                                                    <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                                    Loading data...
+                                                </div>
+                                            </div>
+                                            <!-- Pagination Controls -->
+                                            <div class="pagination">
+                                                <button (click)="prevPage()"
+                                                    [disabled]="currentPage === 1">Previous</button>
+                                                <!-- Dynamic Pagination Buttons -->
+                                                <button *ngFor="let page of getPaginatedPages()"
+                                                    (click)="goToPage(page)" [class.active]="currentPage === page">
+                                                    {{ page }}
+                                                </button>
+                                                <button (click)="nextPage()"
+                                                    [disabled]="currentPage=== totalPages">Next</button>
+                                            </div>
+
+
+
+                                            <!-- <div align="center">Please Get Paid Membership To Receive Rewards</div> -->
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </mat-tab>
+                            <mat-tab label="Blocked Users">
+
+                                <div class="">
+                                    <div class="re-w80">
+
+                                        <div class="fs12 overflows">
+                                            <table class="table" style="margin:0px;">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sl No</th>
+                                                        <th>Customer Id</th>
+                                                        <th>Profile Id</th>
+                                                        <th>Reason</th>
+                                                        <th>Date</th>
+                                                        <th *ngIf="adminStatus != 'User'">Delete</th>
+
+                                                        <!-- <th *ngIf="adminStatus != 'User'">View</th> -->
+                                                        <th *ngIf="adminStatus != 'User'">Un Block</th>
+
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody *ngIf="paginatedDataP?.length >= 1">
+                                                    <tr *ngFor="let data of paginatedDataP; let i = index">
+                                                        <td>{{i +1 }}</td>
+                                                        <td style="text-transform: capitalize;">{{ data.customerId ||
+                                                            'NA' }}
+                                                        </td>
+                                                        <td>{{ data.profileId || 'NA' }}</td>
+                                                        <td>{{data.blockedReason || data?.message}}</td>
+                                                        <td>{{getFormattedDate(data.blockedAt) ||
+                                                            getFormattedDate(data.updatedAt) || 'NA' }}</td>
+
+                                                        <td *ngIf="adminStatus != 'User'">
+                                                            <span (click)="deleteprofileHard(data)"
+                                                                style="cursor: pointer;">
+
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                                                    height="24" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="#ff0000" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-trash-2">
+                                                                    <path d="M3 6h18" />
+                                                                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                                                                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                                                                    <line x1="10" x2="10" y1="11" y2="17" />
+                                                                    <line x1="14" x2="14" y1="11" y2="17" />
+                                                                </svg>
+                                                            </span>
+
+                                                        </td>
+                                                        <!-- <td *ngIf="adminStatus != 'User'"><button class="btnTyp1"
+                                                                (click)="openprofile(data)">View</button></td> -->
+                                                                <td *ngIf="adminStatus != 'User'"><button class="btnTyp1"
+                                                                (click)="unblock(data)">Un Block</button></td>
+                                                    </tr>
+
+
+                                                </tbody>
+                                            </table>
+                                            <div *ngIf="paginatedDataP?.length === 0">
+
+                                                <div align="center" *ngIf="!isLoading" class="no-records">
+                                                    No Details found!
+                                                </div>
+                                                <div align="center" *ngIf="isLoading" style="    padding: 15px;font-size:14px;
+                                                    background: #fff;">
+                                                    <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                                    Loading data...
+                                                </div>
+                                            </div>
+                                            <!-- Pagination Controls -->
+                                            <div class="pagination">
+                                                <button (click)="prevPageP()"
+                                                    [disabled]="currentPageP === 1">Previous</button>
+                                                <!-- Dynamic Pagination Buttons -->
+                                                <button *ngFor="let page of getPaginatedPagesP()"
+                                                    (click)="goToPageP(page)" [class.active]="currentPageP === page">
+                                                    {{ page }}
+                                                </button>
+                                                <button (click)="nextPageP()"
+                                                    [disabled]="currentPageP === totalPagesP">Next</button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </mat-tab>
+                        </mat-tab-group>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <p class="cp-text">
+                    © Copyright 2024 India Weddings. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

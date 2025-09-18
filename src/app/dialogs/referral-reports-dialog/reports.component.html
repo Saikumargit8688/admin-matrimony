@@ -1,0 +1,266 @@
+<div class="col py-3" style="background-color: #ffffff">
+    <div style="    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0px 20px 0px 0px;    align-items: flex-start;">
+        <h3 class="fs20" style="    margin: 0px 0px 15px 10px;"><strong>Reports</strong></h3>
+
+        <div (click)="close()">
+            <img style="width:15px; cursor: pointer;" src="assets/images/close.png" />
+        </div>
+    </div>
+    <!-- <hr> -->
+
+    <div style="border-bottom: 1px solid #ddd"></div>
+    <mat-dialog-content class="mat-typography">
+        <div *ngIf="!isLoading" class="mb-4" style=" 
+    background: #fff;">
+
+
+            <div>
+
+                <div class="mb-4 ref-details" style="width: 100%">
+
+
+                    <div class="re-w2" style="background-color: #f3f3f3;">
+                    </div>
+
+                    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start"
+                        (selectedTabChange)="onTabChange($event)">
+                        <mat-tab label="Weekly Reports">
+                            <div class="re-w80">
+                                <div align="center" class="mb-2" style="margin-top: 20px;">
+                                    <form [formGroup]="reportsForm" style="    display: flex;
+                                        flex-direction: row;
+                                    ">
+                                        <div style="margin-right: 15px;">
+                                            <div><label style="position: relative;right: 60px;">Select Year:</label>
+                                            </div>
+                                            <div>
+                                                <mat-form-field appearance="outline">
+                                                    <mat-select placeholder="Select year" formControlName="year"
+                                                        (selectionChange)="onChangeYear($event)">
+                                        <!-- <mat-option value="2025">2025</mat-option>
+                                                        <mat-option value="2024">2024</mat-option> -->
+                                    <mat-option *ngFor="let item of years" [value]="item">{{item}}</mat-option>
+
+                                                        <!-- <mat-option value="2025">2025</mat-option> -->
+
+                                                    </mat-select>
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <div> <label style="position: relative;right: 52px;">Week
+                                                    number:</label></div>
+                                            <div>
+                                                <mat-form-field appearance="outline">
+
+                                                    <mat-select placeholder="Select week no" formControlName="week"
+                                                        (selectionChange)="onChangeWeek($event)">
+                                                        <mat-option *ngFor="let item of weeksJson"
+                                                            [value]="item.weekNumber"
+                                                            (click)="onclickWeek(item)">{{item?.weekNumber}}</mat-option>
+                                                    </mat-select>
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+
+                                    </form>
+                                </div>
+
+                                <div align="center" *ngIf="isLoading" style="padding: 15px;font-size:14px;background: #fff;">
+                                    <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                    Loading data...
+                                </div>
+
+                                <div *ngIf="showWeeklyReports">
+                                    <hr>
+                                </div>
+
+                                <div *ngIf="showWeeklyReports" style="display: flex; justify-content: space-between;">
+
+                                    <div class="fs15 lht mb-4">
+
+                                        For Year: <strong>{{selectedWeekData?.year}}</strong><br>
+                                        Week Number: <strong>{{selectedWeekData?.weekNumber}}</strong><br>
+                                        Between Dates: <strong>{{selectedWeekData?.betweenDates}}</strong> <br>
+                                    </div>
+
+                                    <div align="right">
+                                        <button (click)="exportToExcel()" class="btnTyp1">Export excel</button>
+                                    </div>
+                                </div>
+                                <div *ngIf="showWeeklyReports" class="fs12 overflows">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>S.No</th>
+                                                <th>Name</th>
+                                                <th>Customer Id</th>
+                                                <th>Created At</th>
+                                                <!-- <th>Registered At</th> -->
+                                                <th>Plan Type</th>
+                                                <th>Payment Status</th>
+                                                
+                                                <th>Customer Status</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody *ngIf="WeeklyDataData?.length >= 1">
+                                            <tr *ngFor="let item of WeeklyDataData; let i = index">
+                                                <td>{{i + 1}}</td>
+                                                <td style="text-transform: capitalize;">{{item.firstName}}
+                                                    {{item.lastName}}
+                                                </td>
+                                                <td>{{item.customerId}}</td>
+                                                <td>{{getFormattedDate(item.createdAt)}}</td>
+                                                <!-- <td>{{getFormattedDate(item.updatedAt)}}</td> -->
+                                                <td>{{item.planType ? item.planType : 'FREE'}}</td>
+                                                <td>{{item.paymentStatus ? item.paymentStatus : 'AWAITING'}}</td>
+                                                <td>{{item.customerStatus ? item.customerStatus : 'null'}}</td>
+
+                                            </tr>
+                                        </tbody>
+
+                                    </table>
+                                    <div align="center" *ngIf="WeeklyDataData?.length === 0" class="no-records">
+                                        No Details found!
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-tab>
+
+                        <!-- <mat-tab label="Scheduled Reports">
+                            <div class="re-w80">
+                                <div style="display: flex; justify-content: flex-end;">
+                                   
+
+                                    <div align="right" class="mb-4">
+                                        <button (click)="exportToExcel()" class="btnTyp1">Export excel</button>
+
+                                    </div>
+                                </div>
+                                <div class="fs12 overflows">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>S.No</th>
+                                                <th>Name</th>
+                                                <th>Mobile number</th>
+                                                <th>Email Id</th>
+                                                <th>Created at</th>
+
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody *ngIf="scheduledData?.length >= 1">
+                                            <tr *ngFor="let item of scheduledData; let i = index">
+                                                <td>{{i + 1}}</td>
+                                                <td style="text-transform: capitalize;">{{item.firstName}}
+                                                    {{item.lastName}}</td>
+                                                <td>{{item.mobileNumber}}</td>
+                                                <td>{{item.email}}</td>
+                                                <td>{{getFormattedDate(item.createdAt)}}</td>
+
+                                                <td>{{item.paymentStatus ? item.paymentStatus : 'null'}}</td>
+                                            </tr>
+                                        </tbody>
+
+                                    </table>
+                                    <div *ngIf="scheduledData?.length === 0">
+                                        <div align="center" *ngIf="!isLoading" class="no-records">
+                                            No Details found!
+                                        </div>
+
+                                        <div align="center" *ngIf="isLoading" style="    padding: 15px;font-size:14px;
+                            background: #fff;">
+                                            <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                            Loading data...
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </mat-tab> -->
+
+                        <mat-tab label="Payout Reports">
+                            <div class="re-w80">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div class="fs20 lht mb-4">
+                                    </div>
+
+                                    <div align="right" class="mb-4">
+                                        <button (click)="exportToExcel()" class="btnTyp1">Export excel</button>
+
+                                    </div>
+                                </div>
+                                <div class="fs12 overflows">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>S.No</th>
+                                                <th>Week No</th>
+                                                <th>Closing Date</th>
+                                                <th>Gross Amount</th>
+                                                <th>Promotion Amount</th>
+
+                                                <th>TDS {{incentiveData?.tdspercent}}%</th>
+                                                <th>Wallet {{incentiveData?.walletPercent}}%</th>
+                                                <th>Net Amount</th>
+                                                <th>Payout Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody *ngIf="payoutData?.length >= 1">
+                                            <tr *ngFor="let data of payoutData; let i = index">
+                                                <td>{{ i+1 }}</td>
+                                                <td>{{ data.weekNo }}</td>
+                                                <td>{{ data.closingDate }}</td>
+                                                <td><img src="assets/images/indian-rupee.svg" width="11" alt="indian rupee symbol"> {{ data.grossAmount}}</td>
+                                                <td><img src="assets/images/indian-rupee.svg" width="11" alt="indian rupee symbol"> {{ data.promotionEarnings}}</td>
+
+                                                <td><img src="assets/images/indian-rupee.svg" width="11" alt="indian rupee symbol"> {{ data.tds }}</td>
+                                                <td><img src="assets/images/indian-rupee.svg" width="11" alt="indian rupee symbol"> {{ data.walletCharges }}</td>
+                                                <td><img src="assets/images/indian-rupee.svg" width="11" alt="indian rupee symbol"> {{ data.netAmount }}</td>
+                                                <td>{{ data.payOutStatus || 'NA' }}</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+
+
+                                    <div *ngIf="payoutData?.length === 0">
+
+                                        <div align="center" *ngIf="!isLoading" class="mb-2 no-records">
+                                            No Details found!
+                                        </div>
+                                        <div align="center" *ngIf="isLoading" style="    padding: 15px;font-size:14px;
+                                    background: #fff;">
+                                            <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                            Loading data...
+                                        </div>
+                                    </div>
+
+                                    <div align="center">Please Get Paid Membership To Receive Rewards</div>
+
+                                </div>
+                            </div>
+                        </mat-tab>
+                    </mat-tab-group>
+
+
+
+
+                </div>
+            </div>
+
+        </div>
+
+        <div *ngIf="isLoading" align="center" style="padding: 50px 0px;">
+            <img style="width:20px" src="assets/images/rollerblu.gif" />
+            Loading data...
+        </div>
+
+    </mat-dialog-content>
+</div>

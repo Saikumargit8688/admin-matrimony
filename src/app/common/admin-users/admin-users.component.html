@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>Admin Dashboard Users</h2>
+<!-- <hr> -->
+<mat-dialog-content class="mat-typography">
+  <table class="table" *ngIf="adminUsers?.length >= 1">
+    <thead >
+      <tr>
+        <th>S.No</th>
+        <th>User Id</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile Number</th>
+        <th>Admin Type</th>
+        <th>Created At</th>
+        <th>Action</th>
+        <th>Share</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr *ngFor="let item of adminUsers; let i = index">
+        <td>{{i+1}}</td>
+        <td>{{item.adminId}}</td>
+        <td>{{item.name}}</td>
+        <td style="text-transform: lowercase;">{{item.emailId}}</td>
+        <td>{{item.mobileNumber}}</td>
+        <td>{{item.adminType}}</td>
+        <td>{{getFormattedDate(item.createdAt)}}</td>
+        <td>
+          <span *ngIf="item.emailId !== 'contact@indiaweddings.in'" (click)="deleteAdminUsers(item)"
+            style="cursor: pointer;">
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-trash-2">
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+              <line x1="10" x2="10" y1="11" y2="17" />
+              <line x1="14" x2="14" y1="11" y2="17" />
+            </svg>
+          </span>
+        </td>
+        <td (click)="copyToClipboard(item)" style="cursor: pointer;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div align="center" *ngIf="adminUsers?.length === 0">
+    <img style="width:20px" src="assets/images/rollerblu.gif" />
+                                  Loading data...
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button class="btnTyp2" mat-dialog-close>Close</button>
+</mat-dialog-actions>
